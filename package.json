@@ -1,0 +1,46 @@
+{
+  "name": "trust-path",
+  "version": "1.1.0",
+  "description": "The Trust Path: Genesis to the Fall. A 3x3 Three.js multiplayer Bible game for the browser and for iPhone.",
+  "type": "module",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "play": "node tools/app.mjs play --open",
+    "check": "node tools/app.mjs check",
+    "test": "node tools/test-rules.mjs && node tools/test-app-tools.mjs",
+    "ios:setup": "node tools/app.mjs setup",
+    "ios:sim": "node tools/app.mjs sim",
+    "ios:open": "node tools/app.mjs open",
+    "ios:sync": "node tools/app.mjs sync",
+    "mac:connect": "node tools/app.mjs mac:connect",
+    "mac:key": "node tools/app.mjs mac:key",
+    "mac:check": "node tools/app.mjs mac:check",
+    "mac:send": "node tools/app.mjs mac:send",
+    "mac:build": "node tools/app.mjs mac:build",
+    "mac:shell": "node tools/app.mjs mac:shell",
+    "guide": "node tools/build-guide.mjs",
+    "verses": "node tools/build-verses.mjs --corpus data/eng-engwebu.txt --vref data/vref.txt",
+    "vendor": "node tools/copy-vendor.mjs",
+    "hosted": "node tools/make-hosted.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.7.2",
+    "@capacitor/ios": "8.7.2",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2",
+    "@fontsource/atkinson-hyperlegible": "6.0.1",
+    "@fontsource/im-fell-english": "6.0.0",
+    "@fontsource/im-fell-english-sc": "6.0.0",
+    "marked": "15.0.12",
+    "plist": "3.1.1",
+    "three": "0.170.0"
+  }
+}

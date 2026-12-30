@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- The Trust Path app icon: stepping stones rising toward first light.
+       Square and with no see-through parts, because iPhone rounds the corners itself. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27326c"/>
+      <stop offset="0.5" stop-color="#131a3b"/>
+      <stop offset="1" stop-color="#070a18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="296" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe6a3" stop-opacity="0.9"/>
+      <stop offset="0.16" stop-color="#ffdc92" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#ffcf7a" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="512" cy="296" r="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#fff8e7"/>
+      <stop offset="1" stop-color="#ffe9b0"/>
+    </radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1c9"/>
+      <stop offset="1" stop-color="#a9b6da"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a578f"/>
+      <stop offset="1" stop-color="#1b2250"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <circle cx="512" cy="296" r="96" fill="url(#sun)"/>
+
+  <!-- four stones, far to near: each is a dark side with a lit top face -->
+  <g>
+    <path d="M478 470 v15 a62 18 0 0 0 124 0 v-15 z" fill="url(#side)"/>
+    <ellipse cx="540" cy="470" rx="62" ry="18" fill="url(#top)"/>
+  </g>
+  <g>
+    <path d="M350 566 v24 a100 29 0 0 0 200 0 v-24 z" fill="url(#side)"/>
+    <ellipse cx="450" cy="566" rx="100" ry="29" fill="url(#top)"/>
+  </g>
+  <g>
+    <path d="M462 690 v34 a148 43 0 0 0 296 0 v-34 z" fill="url(#side)"/>
+    <ellipse cx="610" cy="690" rx="148" ry="43" fill="url(#top)"/>
+  </g>
+  <g>
+    <path d="M222 846 v48 a210 61 0 0 0 420 0 v-48 z" fill="url(#side)"/>
+    <ellipse cx="432" cy="846" rx="210" ry="61" fill="url(#top)"/>
+  </g>
+</svg>

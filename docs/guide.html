@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trust Path: iPhone app guides</title>
+<!-- Made by tools/build-guide.mjs from the .md files in this folder. Edit those, not this. -->
+<style>
+/* Night sky down the side, warm paper to read on: the same two colors as the game. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("../public/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("../public/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-weight: 400; font-display: swap; src: url("../public/fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); }
+:root { --paper: #fbf7ee; --ink: #1a2040; --soft: #586080; --rule: #e3dac6; --night: #10173a; --light: #ffe6a3; --word: #fff8e7; --link: #2b3fa0;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --display: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif; --mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.65 var(--body); }
+a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #c58f12; outline-offset: 2px; border-radius: 4px; }
+
+.side, .bar { background: var(--night); color: var(--word); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand svg { width: 46px; height: 46px; flex: none; }
+.brand b { display: block; font: 400 1.45rem/1.1 var(--display); }
+.brand span { font-size: .8rem; color: #b9c2e4; }
+.side .brand { padding: 20px 20px 6px; }
+.side ol, .bar ol { list-style: none; margin: 0; padding: 10px 10px 22px; }
+.side a, .bar ol a { display: block; padding: 7px 12px; border-radius: 8px; color: var(--word); text-decoration: none; font-size: .95rem; line-height: 1.3; border-left: 3px solid transparent; }
+.side a:hover, .bar ol a:hover { background: rgba(255, 255, 255, .08); }
+.side a.here, .bar ol a.here { color: var(--light); border-left-color: var(--light); background: rgba(255, 230, 163, .08); }
+/* On a phone the list folds into a bar that stays at the top. The open list floats over the page, so nothing jumps. */
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; }
+.bar .brand svg { width: 34px; height: 34px; }
+.bar .brand b { font-size: 1.15rem; }
+.bar .brand span { display: none; }
+.bar summary { list-style: none; cursor: pointer; padding: 8px 14px; border: 1px solid rgba(255, 230, 163, .5); border-radius: 999px; color: var(--light); font-size: .9rem; font-weight: 700; }
+.bar summary::-webkit-details-marker { display: none; }
+.bar ol { position: absolute; left: 0; right: 0; top: 100%; max-height: 70vh; overflow-y: auto; background: var(--night); box-shadow: 0 18px 30px rgba(8, 12, 30, .35); padding-top: 4px; }
+
+main { padding: 8px 22px 80px; }
+.guide { max-width: 46rem; margin: 0 auto; padding: 34px 0 26px; border-bottom: 1px solid var(--rule); }
+.guide:last-child { border-bottom: 0; }
+h1 { font: 400 2.5rem/1.1 var(--display); margin: 0 0 18px; text-wrap: balance; }
+h2 { font: 700 1.4rem/1.25 var(--body); margin: 44px 0 10px; padding-top: 14px; border-top: 3px solid var(--light); text-wrap: balance; }
+h3 { font: 700 1.1rem/1.3 var(--body); margin: 28px 0 6px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin-bottom: 5px; }
+li > p { margin-bottom: 8px; }
+strong { font-weight: 700; }
+
+code { font: .88em var(--mono); background: #efe7d3; padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+pre { background: var(--night); color: var(--word); padding: 14px 16px; border-radius: 12px; overflow-x: auto; margin: 0 0 16px; font: .84rem/1.55 var(--mono); }
+pre code { background: none; padding: 0; font: inherit; color: inherit; overflow-wrap: normal; }
+
+.example { margin: 18px 0; padding: 14px 18px 4px; border-radius: 12px; border-left: 6px solid; }
+.example .tag { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+.school { background: #edf0fb; border-color: #4a5fc1; } .school .tag { color: #35469c; }
+.store { background: #eaf5ee; border-color: #2f8f5b; } .store .tag { color: #1f6a41; }
+blockquote:not(.example) { margin: 18px 0; padding: 2px 18px; border-left: 4px solid var(--rule); color: var(--soft); }
+
+.table { overflow-x: auto; margin: 0 0 18px; border: 1px solid var(--rule); border-radius: 12px; background: #fffdf8; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+th { background: #f3ecdb; font-weight: 700; }
+tr:last-child td { border-bottom: 0; }
+td code, th code { white-space: nowrap; overflow-wrap: normal; }
+
+.next { margin-top: 34px; padding: 12px 16px; background: #fffdf8; border: 1px solid var(--rule); border-radius: 12px; }
+.next strong { display: inline-block; margin-right: 6px; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+footer { max-width: 46rem; margin: 26px auto 0; font-size: .82rem; color: var(--soft); }
+
+@media (min-width: 900px) {
+  body { display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+  .bar { display: none; }
+  .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  main { padding: 0 44px 100px; }
+}
+@media (max-width: 899px) {
+  .side { display: none; }
+  body { font-size: 17px; }
+  h1 { font-size: 2rem; }
+  .guide { padding-top: 26px; }
+  html { scroll-padding-top: 70px; }
+}
+/* The word list has three columns. On a narrow screen each word becomes a small card, so nothing hides off to the side. */
+@media (max-width: 640px) {
+  #g10 thead { display: none; }
+  #g10 table, #g10 tbody, #g10 tr, #g10 td { display: block; }
+  #g10 tr { padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+  #g10 tr:last-child { border-bottom: 0; }
+  #g10 td { padding: 0; border: 0; }
+  #g10 td:nth-child(3) { margin-top: 3px; color: #35469c; }
+  #g10 td:nth-child(3)::before { content: "Think of it as: "; font-weight: 700; }
+}
+@media print {
+  body { display: block; font-size: 11.5pt; background: #fff; }
+  .side, .bar, .next { display: none; }
+  main { padding: 0; }
+  .guide { max-width: none; border: 0; page-break-before: always; padding: 0; }
+  .guide:first-child { page-break-before: auto; }
+  pre { background: #f2f2f2; color: #000; border: 1px solid #ccc; white-space: pre-wrap; }
+  a { color: inherit; text-decoration: none; }
+  h2 { break-after: avoid; } pre, .example, tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4690"/><stop offset="1" stop-color="#0a0e22"/></linearGradient><linearGradient id="stone1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#a9b6da"/></linearGradient></defs><rect width="1024" height="1024" rx="229" fill="url(#sky1)"/><circle cx="512" cy="296" r="170" fill="#ffe6a3" opacity=".22"/><circle cx="512" cy="296" r="96" fill="#fff8e7"/><ellipse cx="540" cy="474" rx="62" ry="20" fill="url(#stone1)"/><ellipse cx="450" cy="572" rx="100" ry="31" fill="url(#stone1)"/><ellipse cx="610" cy="698" rx="148" ry="45" fill="url(#stone1)"/><ellipse cx="432" cy="856" rx="210" ry="63" fill="url(#stone1)"/></svg><div><b>The Trust Path</b><span>Guides for the iPhone app</span></div></div>
+  <details>
+    <summary>Guides</summary>
+    <ol>
+        <li><a href="#g00">Start here</a></li>
+        <li><a href="#g01">1. How it all fits together</a></li>
+        <li><a href="#g02">2. Get your tools ready</a></li>
+        <li><a href="#g03">3. Change the game and try it</a></li>
+        <li><a href="#g04">4. Build the app on a Mac</a></li>
+        <li><a href="#g05">5. Windows with a Mac somewhere else</a></li>
+        <li><a href="#g06">6. Put it on a real iPhone</a></li>
+        <li><a href="#g07">7. Play together</a></li>
+        <li><a href="#g08">8. Make it yours</a></li>
+        <li><a href="#g09">9. Fixing problems</a></li>
+        <li><a href="#g10">10. Word list</a></li>
+        <li><a href="#g11">11. Scripts and files</a></li>
+        <li><a href="#g12">12. What was tested</a></li>
+    </ol>
+  </details>
+</header>
+<nav class="side" aria-label="The guides">
+  <div class="brand"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4690"/><stop offset="1" stop-color="#0a0e22"/></linearGradient><linearGradient id="stone2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset="1" stop-color="#a9b6da"/></linearGradient></defs><rect width="1024" height="1024" rx="229" fill="url(#sky2)"/><circle cx="512" cy="296" r="170" fill="#ffe6a3" opacity=".22"/><circle cx="512" cy="296" r="96" fill="#fff8e7"/><ellipse cx="540" cy="474" rx="62" ry="20" fill="url(#stone2)"/><ellipse cx="450" cy="572" rx="100" ry="31" fill="url(#stone2)"/><ellipse cx="610" cy="698" rx="148" ry="45" fill="url(#stone2)"/><ellipse cx="432" cy="856" rx="210" ry="63" fill="url(#stone2)"/></svg><div><b>The Trust Path</b><span>Guides for the iPhone app</span></div></div>
+  <ol>
+        <li><a href="#g00">Start here</a></li>
+        <li><a href="#g01">1. How it all fits together</a></li>
+        <li><a href="#g02">2. Get your tools ready</a></li>
+        <li><a href="#g03">3. Change the game and try it</a></li>
+        <li><a href="#g04">4. Build the app on a Mac</a></li>
+        <li><a href="#g05">5. Windows with a Mac somewhere else</a></li>
+        <li><a href="#g06">6. Put it on a real iPhone</a></li>
+        <li><a href="#g07">7. Play together</a></li>
+        <li><a href="#g08">8. Make it yours</a></li>
+        <li><a href="#g09">9. Fixing problems</a></li>
+        <li><a href="#g10">10. Word list</a></li>
+        <li><a href="#g11">11. Scripts and files</a></li>
+        <li><a href="#g12">12. What was tested</a></li>
+  </ol>
+</nav>
+<main>
+<section class="guide" id="g00">
+<h1>Start here</h1>
+<p>You have a game called <strong>The Trust Path</strong>. Right now it runs in a web browser. These guides show you how to turn it into an <strong>iPhone app</strong>: an icon on the Home Screen that opens the game.</p>
+<p>You do not need to know how to code to follow along. Each guide is a list of small steps. After most steps there is a box that says what you should see, so you know it worked.</p>
+<h2 id="g00-the-big-idea-in-four-sentences">The big idea in four sentences</h2>
+<ol>
+<li>The game is a set of web pages, like a small website.</li>
+<li>A free tool called <strong>Capacitor</strong> puts those pages inside an empty iPhone app, like putting a letter in an envelope.</li>
+<li>A free Apple program called <strong>Xcode</strong> turns that into something an iPhone can open. Xcode only runs on a Mac.</li>
+<li>So you can write the game on any computer, but a Mac has to do the last step.</li>
+</ol>
+<blockquote class="example store"><p><span class="tag">Store example</span>Think of cereal. The cereal is the game. The box is the app. The box has a name on the front, a picture, and a barcode, so the store can put it on a shelf. Capacitor makes the box. Xcode is the machine at the factory that seals it.</p>
+</blockquote>
+<blockquote class="example school"><p><span class="tag">School example</span>In art class you can shape your clay at any table. But the school has only one kiln, and every piece has to be baked there. Your Windows PC is a table. The Mac is the kiln.</p>
+</blockquote>
+<h2 id="g00-pick-your-road">Pick your road</h2>
+<p>There are three ways to do this. Pick the one that matches what you have.</p>
+<div class="table"><table><thead><tr><th>Your road</th><th>What you have</th><th>Read these guides</th></tr></thead><tbody>
+<tr><td><strong>Road A</strong></td><td>A Mac</td><td><a href="#g02">2</a>, <a href="#g03">3</a>, <a href="#g04">4</a>, then <a href="#g06">6</a></td></tr>
+<tr><td><strong>Road B</strong></td><td>A Windows PC, and a Mac you are allowed to use that is on the same Wi-Fi</td><td><a href="#g02">2</a>, <a href="#g03">3</a>, <a href="#g05">5</a>, then <a href="#g06">6</a></td></tr>
+<tr><td><strong>Road C</strong></td><td>A Windows PC, and a Mac you rent on the internet</td><td><a href="#g02">2</a>, <a href="#g03">3</a>, <a href="#g05">5</a>, then <a href="#g06">6</a></td></tr>
+</tbody></table></div>
+<p>No Mac at all? You can still play the game on an iPhone in its web browser, and even put a shortcut on the Home Screen. See <a href="#g07">Guide 7</a>, &quot;No Mac at all&quot;.</p>
+<h2 id="g00-what-you-need">What you need</h2>
+<div class="table"><table><thead><tr><th></th><th>Road A</th><th>Roads B and C</th></tr></thead><tbody>
+<tr><td>A computer to write on</td><td>The Mac</td><td>The Windows PC (Windows 10 or 11)</td></tr>
+<tr><td>A Mac to build on</td><td>The same Mac</td><td>The other Mac</td></tr>
+<tr><td>Node.js (free)</td><td>On the Mac</td><td>On the PC <strong>and</strong> on the Mac</td></tr>
+<tr><td>Xcode 26 or newer (free)</td><td>On the Mac</td><td>On the Mac</td></tr>
+<tr><td>An iPhone</td><td>Only if you want the app on a real phone</td><td>Same</td></tr>
+<tr><td>Money</td><td>None</td><td>Road B: none. Road C: the rent for the Mac</td></tr>
+</tbody></table></div>
+<p>Everything in these guides is free except two things you may never need. One is renting a Mac (Road C). The other is Apple&#39;s paid developer program. You only need that to share the app with other people, or to send it to an iPhone that is far away from the Mac.</p>
+<h2 id="g00-ask-a-grown-up-first">Ask a grown-up first</h2>
+<p>Some steps need a parent, guardian or teacher:</p>
+<ul>
+<li>Signing in with an <strong>Apple Account</strong>, or making one.</li>
+<li>Anything that costs money.</li>
+<li>Installing programs on a computer that is not yours, such as a school computer.</li>
+<li>Turning on <strong>Remote Login</strong> on a Mac. This lets another computer control it.</li>
+</ul>
+<h2 id="g00-how-to-read-the-steps">How to read the steps</h2>
+<ul>
+<li><p>Steps are numbered. Do them in order.</p>
+</li>
+<li><p>Text in a gray box is something to <strong>type</strong>, or something the computer <strong>shows</strong>.</p>
+<pre><code>node -v
+</code></pre>
+</li>
+<li><p>Most guides show each job two ways. <strong>By hand</strong> means you type every command yourself. That is slower, but you learn what each step does. <strong>The shortcut</strong> is a script that does the same steps for you.</p>
+</li>
+</ul>
+<blockquote class="example school"><p><span class="tag">School example</span>Doing it by hand is like long division on paper. The shortcut is the calculator. Learn the paper way once, and you will know what the calculator is doing.</p>
+</blockquote>
+<ul>
+<li>Boxes like the ones above explain a new idea with something from school or from the grocery store.</li>
+<li>New words are in <strong>bold</strong> the first time. They are all in the <a href="#g10">word list</a>.</li>
+</ul>
+<h2 id="g00-all-the-guides">All the guides</h2>
+<ol>
+<li><a href="#g01">How it all fits together</a>: the pieces and what each one does.</li>
+<li><a href="#g02">Get your tools ready</a>: install what you need, on Windows and on a Mac.</li>
+<li><a href="#g03">Change the game and try it</a>: write code and see it in a browser.</li>
+<li><a href="#g04">Build the app on a Mac</a>: Road A.</li>
+<li><a href="#g05">Windows with a Mac somewhere else</a>: Roads B and C.</li>
+<li><a href="#g06">Put it on a real iPhone</a></li>
+<li><a href="#g07">Play together</a>: the game server, and joining from the app.</li>
+<li><a href="#g08">Make it yours</a>: name, icon, colors, questions.</li>
+<li><a href="#g09">Fixing problems</a>: find what you see, read what to do.</li>
+<li><a href="#g10">Word list</a></li>
+<li><a href="#g11">Scripts and files</a>: every shortcut and what it runs.</li>
+<li><a href="#g12">What was tested</a>: which parts have been tried, and which have not.</li>
+</ol>
+<h2 id="g00-one-honest-warning">One honest warning</h2>
+<p>These scripts and guides were written and checked without a Mac. The game, the helper tool and the sending of files to a Mac were all tested. The last step has not been run yet: Xcode building the app, and an iPhone opening it. <a href="#g12">Guide 12</a> says exactly what was tried. If a step does not match what you see, <a href="#g09">Guide 9</a> is the place to look.</p>
+<p class="next"><strong>Next</strong> <a href="#g01">How it all fits together</a></p>
+</section>
+
+<section class="guide" id="g01">
+<h1>1. How it all fits together</h1>
+<p>This guide has no steps. It is a map. Read it once so the other guides make sense.</p>
+<h2 id="g01-the-pieces">The pieces</h2>
+<pre><code>  YOUR GAME                 CAPACITOR                 XCODE                    IPHONE
+  web pages in the    --&gt;   puts the pages in   --&gt;   builds the app     --&gt;   shows the icon
+  &quot;public&quot; folder           an empty app shell        (only on a Mac)          and runs the game
+</code></pre>
+<h3 id="g01-the-game-web-pages">The game: web pages</h3>
+<p>The game lives in the folder called <code>public</code>. It is made of three kinds of files:</p>
+<ul>
+<li><strong>HTML</strong> says what is on the page (buttons, the title).</li>
+<li><strong>CSS</strong> says how it looks (colors, sizes).</li>
+<li><strong>JavaScript</strong> says what happens (jumping, questions, scoring).</li>
+</ul>
+<p>A web browser such as Safari, Chrome or Edge knows how to read these files. That is why the game already runs in a browser.</p>
+<h3 id="g01-capacitor-the-app-shell">Capacitor: the app shell</h3>
+<p>A web page is not an app. To an iPhone, an <strong>app</strong> is one sealed package with a name, an icon and an ID.</p>
+<p><strong>Capacitor</strong> is a free tool that makes that package. Inside the package is one small window that works like a web browser with no buttons, and inside that window is your game. The game files are copied into the app, so the app works with no internet.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>At the bakery you can buy a loose roll in a paper bag. A supermarket shelf needs it wrapped, with a label, a list of what is in it, and a barcode. Same roll. Capacitor is the wrapping.</p>
+</blockquote>
+<h3 id="g01-xcode-the-builder">Xcode: the builder</h3>
+<p><strong>Xcode</strong> is Apple&#39;s free program for making apps. It takes the package from Capacitor and <strong>builds</strong> it. To build means to turn the project into the finished thing an iPhone can run.</p>
+<p>Apple makes Xcode only for Mac computers. This is the one reason you need a Mac.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>Anyone can write a story at home. To turn it into the school yearbook, it has to go through the one printing machine in the office. Xcode is that machine, and it sits on a Mac.</p>
+</blockquote>
+<h3 id="g01-the-simulator-a-pretend-iphone">The Simulator: a pretend iPhone</h3>
+<p>Xcode comes with pretend iPhones that show up as a window on the Mac. Older versions call this the <strong>Simulator</strong>. Xcode 27 calls the window <strong>Device Hub</strong>. You can try your app there without owning an iPhone, and without signing anything.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>A fire drill. Everyone walks the real route, but nothing is on fire. The Simulator lets you practice the whole thing safely.</p>
+</blockquote>
+<h3 id="g01-signing-saying-who-made-it">Signing: saying who made it</h3>
+<p>Before a real iPhone will open your app, Apple wants to know who made it. Xcode does this by <strong>signing</strong> the app with your Apple Account.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>A permission slip. The trip is planned, the bus is ready, but you cannot go until a grown-up signs. A free Apple Account can sign for your own iPhone. The slip is good for 7 days, then you sign again by building again.</p>
+</blockquote>
+<h3 id="g01-the-server-for-playing-together">The server: for playing together</h3>
+<p>When friends play together, their phones have to share one scoreboard. A small program called the <strong>game server</strong> keeps it. It runs on a computer, not in the app. The file is <code>server.js</code>.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>The teacher at the whiteboard keeping score for a quiz game. Each team says its answer to the teacher. The teacher writes it down where everyone can see. The teams never have to shout at each other.</p>
+</blockquote>
+<p>The app carries the game, but it does not carry the server. So when you tap <strong>Walk together</strong> in the app, it asks you where the server is. <a href="#g07">Guide 7</a> covers this.</p>
+<h2 id="g01-why-windows-needs-help-from-a-mac">Why Windows needs help from a Mac</h2>
+<p>A Windows PC can do everything except the Xcode step:</p>
+<div class="table"><table><thead><tr><th>Job</th><th>Windows</th><th>Mac</th></tr></thead><tbody>
+<tr><td>Write and change the game</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Try the game in a browser</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Run the game server</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Build the iPhone app</td><td><strong>No</strong></td><td>Yes</td></tr>
+<tr><td>Put the app on an iPhone</td><td><strong>No</strong></td><td>Yes</td></tr>
+</tbody></table></div>
+<p>So on Roads B and C the PC sends the project to a Mac and asks the Mac to build it. The PC does this with a tool called <strong>SSH</strong>, which lets you type commands on another computer.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>You phone in an order to the deli counter. You are not in the store, but the person at the counter makes your sandwich exactly as you say. SSH is the phone call. The Mac is the deli counter.</p>
+</blockquote>
+<h2 id="g01-a-tour-of-the-project-folder">A tour of the project folder</h2>
+<div class="table"><table><thead><tr><th>Folder or file</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>public/</code></td><td>The game. This is what goes inside the app.</td></tr>
+<tr><td><code>server.js</code></td><td>The game server, for playing together.</td></tr>
+<tr><td><code>capacitor.config.json</code></td><td>The label for the app: its name, its ID, and where the game files are.</td></tr>
+<tr><td><code>ios-resources/</code></td><td>The app icon and the picture shown while the app opens.</td></tr>
+<tr><td><code>tools/app.mjs</code></td><td>The helper. Every shortcut script runs this.</td></tr>
+<tr><td><code>scripts/mac/</code></td><td>Shortcuts for a Mac.</td></tr>
+<tr><td><code>scripts/windows/</code></td><td>Shortcuts for a Windows PC.</td></tr>
+<tr><td><code>docs/</code></td><td>These guides.</td></tr>
+<tr><td><code>package.json</code></td><td>The list of free tools the project needs.</td></tr>
+</tbody></table></div>
+<p>Three more folders appear later. You never edit them by hand.</p>
+<div class="table"><table><thead><tr><th>Appears later</th><th>Made by</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>node_modules/</code></td><td><code>npm install</code></td><td>The free tools from the list, downloaded.</td></tr>
+<tr><td><code>ios/</code></td><td>The setup step, on the Mac</td><td>The Xcode project. The Mac keeps this one.</td></tr>
+<tr><td><code>build/</code></td><td>The build scripts</td><td>Things the build makes: logs and screenshots.</td></tr>
+</tbody></table></div>
+<blockquote class="example store"><p><span class="tag">Store example</span><code>package.json</code> is a shopping list. <code>npm install</code> is the trip to the store. <code>node_modules</code> is the pantry after you unpack the bags. You never write on the food. If the pantry gets messy, you can empty it and shop again from the same list.</p>
+</blockquote>
+<h2 id="g01-the-whole-trip-in-order">The whole trip, in order</h2>
+<ol>
+<li>You change a file in <code>public/</code>.</li>
+<li>You try it in a browser. This is fast, so you do it a lot.</li>
+<li><strong>Sync</strong>: the newest game files are copied into the app shell.</li>
+<li><strong>Build</strong>: Xcode turns the project into an app.</li>
+<li><strong>Run</strong>: the app starts on a pretend iPhone or a real one.</li>
+</ol>
+<blockquote class="example school"><p><span class="tag">School example</span>Steps 3 to 5 are like packing your backpack the night before. If you finish your homework after the bag is packed, the homework is not in the bag. You have to pack again. In the same way, a change to the game is not in the app until you sync and build again.</p>
+</blockquote>
+<p class="next"><strong>Next</strong> <a href="#g02">Get your tools ready</a></p>
+</section>
+
+<section class="guide" id="g02">
+<h1>2. Get your tools ready</h1>
+<p>You do this guide once. It takes a while, mostly waiting for downloads.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>This is the first day of school: getting your locker, your books and your supplies. It is not the fun part, but nothing else works until it is done.</p>
+</blockquote>
+<p><strong>Roads B and C:</strong> do Parts 1, 2, 3 and 6 on the Windows PC. Parts 2 and 4 also have to be done on the Mac. If the Mac belongs to someone else, ask them, or do those parts together.</p>
+<h2 id="g02-part-1-unpack-the-project">Part 1. Unpack the project</h2>
+<p>The project comes as one <strong>zip</strong> file. A zip is many files squeezed into one, like clothes in a suitcase.</p>
+<p><strong>On Windows</strong></p>
+<ol>
+<li>Find <code>trust-path.zip</code> in your Downloads folder.</li>
+<li>Right-click it and choose <strong>Properties</strong>. If you see a box that says <strong>Unblock</strong>, check it and click <strong>OK</strong>. (Windows puts a warning on files from the internet. This removes it, so the shortcut scripts open without extra questions.)</li>
+<li>Right-click the zip again and choose <strong>Extract All</strong>, then click <strong>Extract</strong>. A window opens that shows one folder named <code>trust-path</code>. That folder is the project.</li>
+<li>Move that <code>trust-path</code> folder to a short, plain place. A good one is <code>C:\code\trust-path</code>. Avoid a place with spaces in its name.</li>
+</ol>
+<p><strong>On a Mac</strong></p>
+<ol>
+<li>Double-click <code>trust-path.zip</code> in Downloads. A <code>trust-path</code> folder appears.</li>
+<li>Drag that folder into your <strong>home folder</strong> (the one with the house icon and your name). Do not keep it in Documents or on the Desktop if those are stored in iCloud, because iCloud can move files away while Xcode is using them.</li>
+</ol>
+<h2 id="g02-part-2-install-node-js-windows-and-mac">Part 2. Install Node.js (Windows and Mac)</h2>
+<p><strong>Node.js</strong> runs JavaScript outside a web browser. The game server and all the helper scripts need it.</p>
+<ol>
+<li><p>Go to <a href="https://nodejs.org" target="_blank" rel="noopener">https://nodejs.org</a>.</p>
+</li>
+<li><p>Download the version marked <strong>LTS</strong>. LTS means &quot;long-term support&quot;: the steady one.</p>
+</li>
+<li><p>Open the file you downloaded and click through the installer. The normal choices are fine.</p>
+</li>
+<li><p>Open a <strong>new</strong> command window (see the box below) and type:</p>
+<pre><code>node -v
+</code></pre>
+</li>
+</ol>
+<p>You should see a version number that starts with 22 or a higher number:</p>
+<pre><code>v24.12.0
+</code></pre>
+<p>If you see &quot;not recognized&quot; or &quot;command not found&quot;, close the window, open a new one, and try again. A window that was open before the install does not know about Node yet.</p>
+<h3 id="g02-how-to-open-a-command-window">How to open a command window</h3>
+<p>A <strong>command window</strong> is a place where you type commands instead of clicking.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>Most of the store is self-service: you point and take. The deli counter is different. You have to say exactly what you want, in words. A command window is the deli counter of your computer.</p>
+</blockquote>
+<ul>
+<li><strong>Windows:</strong> click Start, type <code>cmd</code>, and press Enter. The app is called <strong>Command Prompt</strong>. (These guides use Command Prompt, not PowerShell. A few commands behave differently in PowerShell.)</li>
+<li><strong>Mac:</strong> hold Command and press the space bar, type <code>Terminal</code>, and press Return.</li>
+</ul>
+<h3 id="g02-how-to-go-to-the-project-folder">How to go to the project folder</h3>
+<p>Commands work in one folder at a time. Before you use this project, you move into its folder. The command is <code>cd</code>, for &quot;change directory&quot;.</p>
+<ul>
+<li><p><strong>Windows, the quick way:</strong> open the <code>trust-path</code> folder in File Explorer, click the address bar at the top, type <code>cmd</code>, and press Enter. A Command Prompt opens already in that folder.</p>
+</li>
+<li><p><strong>Mac, the quick way:</strong> in Terminal type <code>cd</code> and a space, then drag the <code>trust-path</code> folder from Finder into the Terminal window, and press Return.</p>
+</li>
+<li><p><strong>By typing:</strong></p>
+<pre><code>cd C:\code\trust-path        (Windows)
+cd ~/trust-path              (Mac)
+</code></pre>
+</li>
+</ul>
+<blockquote class="example school"><p><span class="tag">School example</span><code>cd</code> is walking to the right classroom. You cannot hand in your math homework while you are standing in the gym.</p>
+</blockquote>
+<h2 id="g02-part-3-a-place-to-edit-code-windows-and-mac">Part 3. A place to edit code (Windows and Mac)</h2>
+<p>You can open the game&#39;s files in any plain-text editor. A good free one is <strong>Visual Studio Code</strong>, from <a href="https://code.visualstudio.com" target="_blank" rel="noopener">https://code.visualstudio.com</a>. After you install it, use <strong>File &gt; Open Folder</strong> and choose the <code>trust-path</code> folder.</p>
+<h2 id="g02-part-4-install-xcode-mac-only">Part 4. Install Xcode (Mac only)</h2>
+<ol>
+<li>Open the <strong>App Store</strong> app on the Mac.</li>
+<li>Search for <strong>Xcode</strong> and click <strong>Get</strong>. It is free. It is also very large, so this can take an hour or more.</li>
+<li>Open Xcode. The first time, it asks you to agree to its license and it installs some extra parts. Say yes.</li>
+<li>It asks which platforms you want. Make sure <strong>iOS</strong> is checked, then let it download. This is what gives you pretend iPhones.</li>
+</ol>
+<p>This project needs <strong>Xcode 26 or newer</strong>. In December 2026, Apple&#39;s list says Xcode 27 needs macOS Tahoe 26.6 or later, and Xcode 26 needs macOS Sequoia 15.6 or later. If the App Store says your Mac&#39;s system is too old for Xcode, see <a href="#g09">Guide 9</a>, &quot;The App Store will not give me Xcode&quot;.</p>
+<p>To check from Terminal:</p>
+<pre><code>xcodebuild -version
+</code></pre>
+<p>You should see something like:</p>
+<pre><code>Xcode 27.1
+Build version …
+</code></pre>
+<h2 id="g02-part-5-let-the-helper-check-your-computer">Part 5. Let the helper check your computer</h2>
+<p>The project has a helper that looks at your computer and tells you what is ready.</p>
+<p><strong>By hand</strong> (in the project folder):</p>
+<pre><code>node tools/app.mjs check
+</code></pre>
+<p><strong>The shortcut</strong></p>
+<ul>
+<li>Windows: double-click <code>scripts\windows\1-check.cmd</code></li>
+<li>Mac: <code>sh scripts/mac/1-check.sh</code></li>
+</ul>
+<p>On a Mac that is ready you should see lines like these:</p>
+<pre><code>== This computer ==
+  A Mac. Project folder: /Users/sam/trust-path
+  OK    Node.js 24.12.0
+  NOTE  The project&#39;s packages are not installed yet (11 missing). Get them with:  npm install
+
+== Building iPhone apps on this Mac ==
+  OK    Xcode 27.1
+  OK    7 pretend iPhones, for example iPhone 17 (iOS 27.1)
+  NOTE  The Xcode project is not made yet. Make it with:  node tools/app.mjs setup
+
+== Nothing to fix ==
+</code></pre>
+<p>How to read it:</p>
+<ul>
+<li><strong>OK</strong> means ready.</li>
+<li><strong>NOTE</strong> is good to know. There is nothing to fix.</li>
+<li><strong>FIX</strong> means something is missing. The lines under it say what to do.</li>
+</ul>
+<h2 id="g02-part-6-get-the-project-39-s-packages-windows-and-mac">Part 6. Get the project&#39;s packages (Windows and Mac)</h2>
+<p>The project uses some free tools made by other people. Those tools are called <strong>packages</strong>. The file <code>package.json</code> lists them. This command downloads them:</p>
+<pre><code>npm install
+</code></pre>
+<p>You should see a line like this one (your numbers may differ):</p>
+<pre><code>added 178 packages in 9s
+</code></pre>
+<p>A new folder named <code>node_modules</code> appears. It is large, and that is normal. You never change anything inside it.</p>
+<p>On the Mac you can skip this step if you use the setup script in Guide 4 or 5. It runs <code>npm install</code> for you.</p>
+<h2 id="g02-you-are-ready-when">You are ready when</h2>
+<ul>
+<li><code>node -v</code> shows 22 or higher.</li>
+<li>The check shows no <strong>FIX</strong> lines.</li>
+<li>On the Mac, <code>xcodebuild -version</code> shows Xcode 26 or higher.</li>
+</ul>
+<p class="next"><strong>Next</strong> <a href="#g03">Change the game and try it</a></p>
+</section>
+
+<section class="guide" id="g03">
+<h1>3. Change the game and try it</h1>
+<p>This guide works the same on Windows and on a Mac. No Xcode is needed yet. You will start the game on your own computer, change something, and see the change.</p>
+<p>This is where you will spend most of your time. Trying a change in a browser takes a few seconds. Building the app takes minutes. So get the game right in the browser first, then build the app.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>You write a rough draft in pencil before you copy it in pen. The browser is the pencil. The app is the pen.</p>
+</blockquote>
+<h2 id="g03-start-the-game">Start the game</h2>
+<p><strong>By hand</strong></p>
+<ol>
+<li><p>Open a command window in the project folder (<a href="#g02">Guide 2</a> shows how).</p>
+</li>
+<li><p>If you have not done it yet, get the packages:</p>
+<pre><code>npm install
+</code></pre>
+</li>
+<li><p>Start the game server:</p>
+<pre><code>npm start
+</code></pre>
+</li>
+</ol>
+<p>You should see:</p>
+<pre><code>The Trust Path is running.
+  On this computer:   http://localhost:3000
+  On the same Wi-Fi:  http://192.168.1.20:3000
+Phones and tablets: open the Wi-Fi address in a browser, or type it into the iPhone app.
+To stop the server, press Ctrl and C together.
+</code></pre>
+<ol start="4">
+<li>Open a web browser and go to <code>http://localhost:3000</code>. The title screen appears. Click <strong>Walk alone</strong> to play.</li>
+</ol>
+<p><strong>The shortcut</strong></p>
+<ul>
+<li>Windows: double-click <code>scripts\windows\2-play-in-browser.cmd</code></li>
+<li>Mac: <code>sh scripts/mac/play-in-browser.sh</code></li>
+</ul>
+<p>The shortcut starts the server and opens the browser for you.</p>
+<h3 id="g03-what-is-localhost-3000">What is &quot;localhost:3000&quot;?</h3>
+<p><code>localhost</code> means &quot;this computer&quot;. <code>3000</code> is a <strong>port</strong>: a numbered door on the computer. The game server listens at door 3000.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>The school has one street address, but many rooms. &quot;Room 12&quot; tells you which door to knock on. The address of your computer is the building. The port is the room number.</p>
+</blockquote>
+<p>The second line, with numbers like <code>192.168.1.20</code>, is your computer&#39;s address on the Wi-Fi. Other devices on the same Wi-Fi use that one. Yours will have different numbers.</p>
+<h3 id="g03-windows-may-ask-about-the-firewall">Windows may ask about the firewall</h3>
+<p>The first time, Windows may show a box asking whether to let Node.js be reached from your network. Allow it. If the box offers a choice, pick <strong>Private networks</strong> (home), not Public. If you say no, the game still works on this PC, but phones cannot join.</p>
+<h3 id="g03-stop-the-game">Stop the game</h3>
+<p>Click the command window, hold <strong>Ctrl</strong>, and press <strong>C</strong>. On Windows it may ask &quot;Terminate batch job (Y/N)?&quot; Type <code>Y</code> and press Enter.</p>
+<h2 id="g03-make-your-first-change">Make your first change</h2>
+<p>Leave the server running. Open the project folder in your code editor.</p>
+<h3 id="g03-change-1-the-line-on-the-title-screen">Change 1: the line on the title screen</h3>
+<ol>
+<li><p>Open <code>public/index.html</code>.</p>
+</li>
+<li><p>Find this line (use the editor&#39;s Find, Ctrl+F or Command+F):</p>
+<pre><code>&lt;p class=&quot;thesis&quot;&gt;Whose word will you stand on?&lt;/p&gt;
+</code></pre>
+</li>
+<li><p>Change the words between <code>&gt;</code> and <code>&lt;</code>. Leave the rest alone.</p>
+</li>
+<li><p>Save the file.</p>
+</li>
+<li><p>Go back to the browser and reload the page (F5, or Command+R on a Mac).</p>
+</li>
+</ol>
+<p>You should see your new words under the title.</p>
+<h3 id="g03-change-2-the-words-of-a-question">Change 2: the words of a question</h3>
+<ol>
+<li><p>Open <code>public/js/content/scenes.js</code>. All nine scenes are in this file.</p>
+</li>
+<li><p>Find this line near the top:</p>
+<pre><code>prompt: &quot;God speaks, and light appears. What does that tell you about His word?&quot;,
+</code></pre>
+</li>
+<li><p>Change the words inside the quotation marks. Keep the quotation marks and the comma at the end.</p>
+</li>
+<li><p>Save, then reload the browser. Walk to the first question to see it.</p>
+</li>
+</ol>
+<h3 id="g03-change-3-jump-higher">Change 3: jump higher</h3>
+<ol>
+<li>Open <code>public/js/config.js</code>. Every number that tunes the game is here.</li>
+<li>Find <code>jumpVel: 10.8</code> and change it to <code>jumpVel: 13</code>.</li>
+<li>Save, reload, and jump.</li>
+</ol>
+<p>Put it back to <code>10.8</code> when you are done, or some jumps in the game will be too easy.</p>
+<h2 id="g03-check-your-work">Check your work</h2>
+<p>The project has a checker that reads the questions and the scoring and looks for mistakes, such as a question with no right answer.</p>
+<pre><code>npm test
+</code></pre>
+<p>You should see:</p>
+<pre><code>All rule checks passed.
+…
+All 10 app-tool checks passed.
+</code></pre>
+<p>If it prints an error instead, read the last few lines. They say what is wrong. The most common mistake is a missing quotation mark or comma.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>The cashier scans every item before you pay. If a barcode will not scan, you find out at the register, not at home. <code>npm test</code> is the scanner.</p>
+</blockquote>
+<h2 id="g03-try-it-on-a-phone-before-there-is-any-app">Try it on a phone, before there is any app</h2>
+<p>A phone can already play the game in its web browser.</p>
+<ol>
+<li>Make sure the phone is on the <strong>same Wi-Fi</strong> as your computer.</li>
+<li>On the phone, open Safari and type the Wi-Fi address the server printed, for example <code>http://192.168.1.20:3000</code>.</li>
+</ol>
+<p>You should see the title screen, with a stick and buttons for your thumbs once you start.</p>
+<p>If it does not load, see <a href="#g09">Guide 9</a>, &quot;A phone cannot open the game&quot;.</p>
+<h2 id="g03-where-things-are">Where things are</h2>
+<div class="table"><table><thead><tr><th>To change</th><th>Open</th></tr></thead><tbody>
+<tr><td>Questions, answers, verses shown, the story</td><td><code>public/js/content/scenes.js</code></td></tr>
+<tr><td>Speeds, jump, sizes</td><td><code>public/js/config.js</code></td></tr>
+<tr><td>Colors and layout of the buttons and cards</td><td><code>public/css/style.css</code></td></tr>
+<tr><td>The words on the title screen and menus</td><td><code>public/index.html</code></td></tr>
+<tr><td>How each scene looks (trees, sky, animals)</td><td><code>public/js/game/environments.js</code></td></tr>
+</tbody></table></div>
+<p><code>README.md</code> in the project folder has a longer map of the code and explains how to add a new question or scene.</p>
+<h2 id="g03-remember">Remember</h2>
+<p>A change you make here shows up in the <strong>browser</strong> as soon as you reload. It does <strong>not</strong> show up in the <strong>iPhone app</strong> until the app is built again. Guide 4 (Mac) and Guide 5 (Windows) show how.</p>
+<p class="next"><strong>Next</strong> <a href="#g04">Build the app on a Mac</a>, or <a href="#g05">Windows with a Mac somewhere else</a></p>
+</section>
+
+<section class="guide" id="g04">
+<h1>4. Build the app on a Mac</h1>
+<p>This is <strong>Road A</strong>. You sit at the Mac and do everything there. At the end, the game is running as an app on a pretend iPhone on the Mac&#39;s screen.</p>
+<p>If you are on Roads B or C, read this guide anyway. The Mac does these same steps for you in Guide 5, and it helps to know what they are.</p>
+<h2 id="g04-before-you-start">Before you start</h2>
+<ul>
+<li>Node.js and Xcode are installed, and you have opened Xcode once (<a href="#g02">Guide 2</a>).</li>
+<li>The <code>trust-path</code> folder is in your home folder.</li>
+<li>Terminal is open <strong>in the project folder</strong>.</li>
+</ul>
+<h2 id="g04-by-hand">By hand</h2>
+<p>Nine steps. Steps 1 to 4 happen once. After that, the daily loop is only Step 9.</p>
+<h3 id="g04-step-1-get-the-packages">Step 1. Get the packages</h3>
+<pre><code>npm install
+</code></pre>
+<p>This reads the shopping list in <code>package.json</code> and downloads everything on it, including Capacitor.</p>
+<h3 id="g04-step-2-give-the-app-its-own-id">Step 2. Give the app its own ID</h3>
+<p>Every app has an <strong>app ID</strong> (Apple calls it a bundle identifier). No two apps in the world may share one.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>The barcode on a box. Two products cannot have the same barcode, or the register would not know which one you are buying.</p>
+</blockquote>
+<p>An app ID is written backwards-website style: two or more words joined by dots. Letters and numbers only. Each word starts with a letter.</p>
+<ol>
+<li><p>Open <code>capacitor.config.json</code> in your editor.</p>
+</li>
+<li><p>Change the sample ID to your own. Use your name or your family&#39;s name in the middle:</p>
+<pre><code>&quot;appId&quot;: &quot;com.samrivera.trustpath&quot;,
+</code></pre>
+</li>
+<li><p>Save the file.</p>
+</li>
+</ol>
+<p>Do this <strong>before</strong> Step 3. The next step copies the ID into the Xcode project. If you change your mind later, use the shortcut <code>sh scripts/mac/set-app-id.sh</code> with the new ID. It changes the ID in both places.</p>
+<h3 id="g04-step-3-make-the-xcode-project">Step 3. Make the Xcode project</h3>
+<pre><code>npx cap add ios
+</code></pre>
+<p><code>npx</code> runs a tool from <code>node_modules</code>. <code>cap</code> is Capacitor. This unpacks an empty iPhone app into a new folder named <code>ios</code> and copies your game into it.</p>
+<p>You should see lines like these:</p>
+<pre><code>✔ Adding native Xcode project in ios
+✔ Copying web assets from public to ios/App/App/public
+✔ Updating iOS plugins
+[success] ios platform added!
+</code></pre>
+<h3 id="g04-step-4-put-in-the-icon-and-settings">Step 4. Put in the icon and settings</h3>
+<p>A fresh Capacitor app has Capacitor&#39;s icon and is missing three settings this game needs. One command fixes that:</p>
+<pre><code>node tools/app.mjs prepare
+</code></pre>
+<p>You should see:</p>
+<pre><code>== Putting the game&#39;s icon, name and settings into the app ==
+  OK    set setting NSLocalNetworkUsageDescription
+  OK    set setting NSAppTransportSecurity
+  OK    set setting UIStatusBarHidden
+  OK    set picture AppIcon.appiconset/AppIcon-512@2x.png
+  OK    set picture Splash.imageset/splash-2732x2732.png
+  …
+</code></pre>
+<p>Want to know what those are, or do them by clicking in Xcode instead? See &quot;What prepare changes&quot; at the end of this guide.</p>
+<h3 id="g04-step-5-sync">Step 5. Sync</h3>
+<pre><code>npx cap sync ios
+</code></pre>
+<p><strong>Sync</strong> copies the newest files from <code>public</code> into the app. You will run this every time you change the game.</p>
+<h3 id="g04-step-6-open-the-project-in-xcode">Step 6. Open the project in Xcode</h3>
+<pre><code>npx cap open ios
+</code></pre>
+<p>Xcode opens with a project called <strong>App</strong>.</p>
+<h3 id="g04-step-7-pick-a-pretend-iphone">Step 7. Pick a pretend iPhone</h3>
+<p>At the top of the Xcode window, in the middle, you see <strong>App</strong> and then the name of a device. Click the device name. A list opens. Under the simulators, pick an iPhone, for example <strong>iPhone 17</strong>.</p>
+<p>If the list has no iPhones, Xcode still needs its iOS part. See <a href="#g09">Guide 9</a>, &quot;There are no pretend iPhones&quot;.</p>
+<h3 id="g04-step-8-press-run">Step 8. Press Run</h3>
+<p>Click the <strong>Run</strong> button. It is the triangle near the top left. (Or choose <strong>Product &gt; Run</strong>.)</p>
+<p>The first build takes several minutes. Xcode downloads Capacitor&#39;s own code from GitHub, so the Mac needs internet this one time. Later builds are much faster.</p>
+<p>You should see a pretend iPhone appear, show the opening picture for a moment, and then the title screen of The Trust Path. Click <strong>Walk alone</strong>. Hold the Mac&#39;s mouse button down on the left stick to move.</p>
+<p>To stop the app, click the square <strong>Stop</strong> button in Xcode.</p>
+<h3 id="g04-step-9-the-daily-loop">Step 9. The daily loop</h3>
+<p>From now on, after you change the game:</p>
+<pre><code>npx cap sync ios
+</code></pre>
+<p>Then press <strong>Run</strong> in Xcode again.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>Sync is packing your backpack. Run is walking to school. If you change your homework after you pack, pack again before you leave.</p>
+</blockquote>
+<h2 id="g04-the-shortcut">The shortcut</h2>
+<p>These scripts do the steps above.</p>
+<div class="table"><table><thead><tr><th>Script</th><th>Does these steps</th></tr></thead><tbody>
+<tr><td><code>sh scripts/mac/set-app-id.sh com.yourname.trustpath</code></td><td>Step 2</td></tr>
+<tr><td><code>sh scripts/mac/2-setup.sh</code></td><td>Steps 1, 3, 4 and 5. Safe to run again any time.</td></tr>
+<tr><td><code>sh scripts/mac/3-run-in-simulator.sh</code></td><td>Step 5, then it builds and runs the app without you clicking in Xcode</td></tr>
+<tr><td><code>sh scripts/mac/4-open-in-xcode.sh</code></td><td>Steps 5 and 6</td></tr>
+</tbody></table></div>
+<p>So the short version of this whole guide is:</p>
+<pre><code>sh scripts/mac/set-app-id.sh com.yourname.trustpath
+sh scripts/mac/2-setup.sh
+sh scripts/mac/3-run-in-simulator.sh
+</code></pre>
+<p>The last one ends like this:</p>
+<pre><code>== Building the app for iPhone 17 (iOS 27.1) ==
+  The first build also downloads Capacitor from GitHub, so it can take several minutes.
+  Everything Xcode says is saved in build/xcodebuild.log
+    … still building (45 seconds so far)
+  OK    Built in 212 seconds
+
+== Starting it on the pretend iPhone ==
+  OK    The game is running on iPhone 17
+  OK    A picture of its screen is in build/simulator.png
+</code></pre>
+<p>To choose a different pretend iPhone:</p>
+<pre><code>sh scripts/mac/list-simulators.sh
+sh scripts/mac/3-run-in-simulator.sh --device &quot;iPhone 17 Pro&quot;
+</code></pre>
+<p>And the daily loop becomes one line:</p>
+<pre><code>sh scripts/mac/3-run-in-simulator.sh
+</code></pre>
+<h2 id="g04-for-the-curious-building-without-clicking">For the curious: building without clicking</h2>
+<p>The run-in-simulator script uses Xcode&#39;s command-line tools. These are the same commands, typed by hand. Replace <code>THE-LONG-ID</code> with the ID of a pretend iPhone from the first command, and use your own app ID in the last one.</p>
+<pre><code>xcrun simctl list devices available
+
+cd ios/App
+xcrun xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination &quot;id=THE-LONG-ID&quot; -derivedDataPath ../../build/ios
+
+xcrun simctl boot THE-LONG-ID
+xcrun simctl install THE-LONG-ID ../../build/ios/Build/Products/Debug-iphonesimulator/App.app
+xcrun simctl launch THE-LONG-ID com.yourname.trustpath
+xcrun simctl io THE-LONG-ID screenshot ../../build/simulator.png
+</code></pre>
+<p>The pretend iPhone runs even when its window is closed. To see it, open the window from Xcode&#39;s menu: <strong>Xcode &gt; Open Developer Tool</strong>, then <strong>Device Hub</strong> (Xcode 27) or <strong>Simulator</strong> (Xcode 26).</p>
+<p>Capacitor also has its own one-line version, which asks you to pick a device: <code>npx cap run ios</code>.</p>
+<h2 id="g04-what-prepare-changes">What prepare changes</h2>
+<p><code>node tools/app.mjs prepare</code> edits two things inside the <code>ios</code> folder. It only writes what is different, so running it twice does no harm. Here is each change, and how to make it by clicking in Xcode if you would rather.</p>
+<p><strong>1. The icon and the opening picture.</strong> It copies <code>ios-resources/icon-1024.png</code> over Capacitor&#39;s icon, and <code>ios-resources/splash-2732.png</code> over Capacitor&#39;s opening picture.</p>
+<p><em>By clicking:</em> in Xcode&#39;s left list open <strong>App &gt; App &gt; Assets</strong>. Click <strong>AppIcon</strong> and drag your icon file onto the box. Click <strong>Splash</strong> and drag the opening picture onto each of its three boxes.</p>
+<p><strong>2. Four lines in the app&#39;s settings file.</strong> The file is <code>ios/App/App/Info.plist</code>. An iPhone reads it before it runs the app.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>The label on the back of the box: ingredients and warnings. The store reads the label, not the cereal.</p>
+</blockquote>
+<div class="table"><table><thead><tr><th>Setting</th><th>Xcode&#39;s name for it</th><th>Why the game needs it</th></tr></thead><tbody>
+<tr><td><code>CFBundleDisplayName</code></td><td>Display Name</td><td>The name under the icon. It is taken from <code>appName</code> in <code>capacitor.config.json</code>.</td></tr>
+<tr><td><code>NSLocalNetworkUsageDescription</code></td><td>Privacy - Local Network Usage Description</td><td>An iPhone asks the player before an app may talk to other devices on the Wi-Fi. This is the sentence it shows. Needed for <strong>Walk together</strong>.</td></tr>
+<tr><td><code>NSAppTransportSecurity</code> &gt; <code>NSAllowsLocalNetworking</code></td><td>App Transport Security Settings &gt; Allow Local Networking</td><td>Lets the app talk to a game server on the same Wi-Fi whose address starts with <code>http://</code>.</td></tr>
+<tr><td><code>UIStatusBarHidden</code></td><td>Status bar is initially hidden</td><td>Hides the clock and battery row while you play.</td></tr>
+</tbody></table></div>
+<p><em>By clicking:</em> click the blue <strong>App</strong> at the very top of the left list, then <strong>App</strong> under TARGETS, then the <strong>Info</strong> tab. Hover over any row, click the <strong>+</strong> that appears, and add each setting from the table. The name under the icon is on the <strong>General</strong> tab, in <strong>Display Name</strong>.</p>
+<p class="next"><strong>Next</strong> <a href="#g06">Put it on a real iPhone</a>, or <a href="#g07">Play together</a></p>
+</section>
+
+<section class="guide" id="g05">
+<h1>5. Windows with a Mac somewhere else</h1>
+<p>This is <strong>Road B</strong> (a Mac on your Wi-Fi) and <strong>Road C</strong> (a rented Mac on the internet). You write the game on a Windows PC. A Mac you cannot touch does the building.</p>
+<pre><code>   YOUR WINDOWS PC                                   THE MAC
+   you write the game       -- sends the files --&gt;   keeps a copy of the project
+   you type the commands    -- over SSH --&gt;          Xcode builds the app
+   you see the result       &lt;-- a picture --         a pretend iPhone runs it
+</code></pre>
+<p>Everything here also works from a Mac or a Linux computer to another Mac. The commands are the same.</p>
+<h2 id="g05-words-you-will-meet">Words you will meet</h2>
+<ul>
+<li><strong>Remote</strong> means &quot;far away, reached over a network&quot;. The Mac is the remote computer.</li>
+<li><strong>SSH</strong> is a way to type commands on another computer. What you type and what comes back travel in a locked form that others on the network cannot read.</li>
+<li><strong>Address</strong> is where the Mac is on the network. It looks like <code>192.168.1.50</code> or like <code>sams-mac.local</code>.</li>
+</ul>
+<blockquote class="example school"><p><span class="tag">School example</span>SSH is like passing a note to a friend in another classroom through a teacher you trust, inside a sealed envelope. The note gets there, nobody in the hall can read it, and the answer comes back the same way.</p>
+</blockquote>
+<h2 id="g05-part-1-get-the-mac-ready-once">Part 1. Get the Mac ready (once)</h2>
+<p>Someone has to do this part <strong>at the Mac</strong>, or while looking at its screen. If the Mac belongs to a parent, a friend or the school, do it with them.</p>
+<h3 id="g05-1-install-the-tools-on-the-mac">1. Install the tools on the Mac</h3>
+<p>Install <strong>Node.js</strong> and <strong>Xcode</strong> on the Mac. <a href="#g02">Guide 2</a>, Parts 2 and 4. Open Xcode once so it can finish setting itself up.</p>
+<h3 id="g05-2-turn-on-remote-login">2. Turn on Remote Login</h3>
+<p>Remote Login is the Mac&#39;s name for &quot;allow SSH&quot;.</p>
+<ol>
+<li>On the Mac, open the Apple menu and choose <strong>System Settings</strong>.</li>
+<li>Click <strong>General</strong> in the sidebar, then <strong>Sharing</strong>.</li>
+<li>Find <strong>Remote Login</strong> and click the small <strong>(i)</strong> next to it.</li>
+<li>Turn <strong>Remote Login</strong> on.</li>
+<li>Next to <strong>Allow access for</strong>, choose <strong>Only these users</strong>, click <strong>+</strong>, and add the Mac account you will use.</li>
+<li>The window now shows a line like <code>ssh sam@192.168.1.50</code>. Write it down. The part before the <code>@</code> is the <strong>user name</strong>. The part after it is the <strong>address</strong>.</li>
+</ol>
+<p>Apple&#39;s own page for this is <a href="https://support.apple.com/guide/mac-help/mchlp1066" target="_blank" rel="noopener">https://support.apple.com/guide/mac-help/mchlp1066</a>.</p>
+<h3 id="g05-3-keep-the-mac-awake">3. Keep the Mac awake</h3>
+<p>A sleeping Mac does not answer. In <strong>System Settings</strong>, type <code>sleep</code> into the search box and set the Mac to stay awake while you are working with it.</p>
+<h3 id="g05-4-safety-rules">4. Safety rules</h3>
+<p>Remote Login lets another computer run commands on the Mac. So:</p>
+<ul>
+<li>Turn it on only on a Mac you own, or with the owner&#39;s permission.</li>
+<li>Use a strong password on that Mac account.</li>
+<li>Use it only on a network you trust, such as your home Wi-Fi.</li>
+<li>When the project is finished, turn Remote Login off again.</li>
+</ul>
+<h3 id="g05-if-the-mac-is-rented-road-c">If the Mac is rented (Road C)</h3>
+<p>Some companies rent out Macs that you reach over the internet, by the hour or the month. A few of the names are MacinCloud, MacStadium, Scaleway and Amazon (EC2 Mac). A grown-up has to set this up, because it costs money.</p>
+<p>The company gives you an address, a user name and a password. Before paying, check four things, because plans differ:</p>
+<ol>
+<li>Can you connect with <strong>SSH</strong>? The scripts here need it.</li>
+<li>Is <strong>Xcode 26 or newer</strong> installed, or are you allowed to install it?</li>
+<li>Are you allowed to install <strong>Node.js</strong>?</li>
+<li>Can you see the Mac&#39;s <strong>screen</strong>? You need that for a few clicks in Xcode.</li>
+</ol>
+<p>One more thing to know: you cannot plug your iPhone into a Mac that is far away. A rented Mac can run the app on a pretend iPhone. Getting it onto a real iPhone from there takes Apple&#39;s paid program. See <a href="#g06">Guide 6</a>, &quot;When the Mac is far away&quot;.</p>
+<h2 id="g05-part-2-connect-from-windows">Part 2. Connect from Windows</h2>
+<h3 id="g05-by-hand">By hand</h3>
+<ol>
+<li><p>Open <strong>Command Prompt</strong>. Check that Windows has SSH:</p>
+<pre><code>ssh -V
+</code></pre>
+<p>You should see a line that starts with <code>OpenSSH</code>. If Windows says it does not know <code>ssh</code>, see <a href="#g09">Guide 9</a>, &quot;Windows does not know ssh&quot;.</p>
+</li>
+<li><p>Connect, using the line you wrote down:</p>
+<pre><code>ssh sam@192.168.1.50
+</code></pre>
+</li>
+<li><p>The first time, it asks:</p>
+<pre><code>Are you sure you want to continue connecting (yes/no/[fingerprint])?
+</code></pre>
+<p>Type <code>yes</code> and press Enter. This is your PC meeting the Mac for the first time. It will remember the Mac from now on.</p>
+</li>
+<li><p>It asks for the password of that Mac account. Type it and press Enter. <strong>Nothing shows on the screen while you type.</strong> That is normal.</p>
+</li>
+<li><p>You are now typing on the Mac. Try:</p>
+<pre><code>sw_vers
+</code></pre>
+<p>The Mac answers with its system version. To come back to Windows, type:</p>
+<pre><code>exit
+</code></pre>
+</li>
+</ol>
+<blockquote class="example store"><p><span class="tag">Store example</span>The &quot;are you sure&quot; question is the cashier checking a new customer&#39;s card the first time. After that, the cashier knows you.</p>
+</blockquote>
+<h3 id="g05-the-shortcut">The shortcut</h3>
+<p>Double-click <code>scripts\windows\3-connect-to-mac.cmd</code>. It asks for the same facts, saves them in a small file named <code>remote-mac.json</code>, and tests the connection:</p>
+<pre><code>== Where is your Mac? ==
+  The Mac&#39;s address, or the whole  user@address: sam@192.168.1.50
+  Folder to keep the project in on the Mac (inside your home folder) [trust-path]:
+  OK    Saved in remote-mac.json:  sam@192.168.1.50, folder &quot;trust-path&quot;
+
+== Testing the connection ==
+  OK    Connected. It is a Mac running macOS 26.6.
+  OK    Node.js 24.12.0 is installed there.
+  OK    Xcode 27.1 is installed there.
+</code></pre>
+<p>A <strong>FIX</strong> line tells you what is still missing on the Mac.</p>
+<p>Your password is typed into SSH&#39;s own question. The script never sees it and never saves it.</p>
+<h2 id="g05-part-3-stop-typing-the-password-optional">Part 3. Stop typing the password (optional)</h2>
+<p>Every command asks for the Mac&#39;s password. A <strong>key</strong> stops that.</p>
+<p>A key is a pair of files. The <strong>private</strong> half stays on your PC. The <strong>public</strong> half goes on the Mac. When the two match, the Mac lets you in.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>A locker. The school keeps a record of your lock (the public half). Only you carry the key that opens it (the private half). You never hand your key to anyone.</p>
+</blockquote>
+<h3 id="g05-by-hand">By hand</h3>
+<ol>
+<li><p>Make a key. Press Enter to accept where it is saved. It then asks for a <strong>passphrase</strong>, which is a password for the key itself. You may press Enter twice for none.</p>
+<pre><code>ssh-keygen -t ed25519
+</code></pre>
+<p>With no passphrase, anyone who can use your Windows account can also reach the Mac. Ask a grown-up which they want.</p>
+</li>
+<li><p>Give the Mac the public half. This is one long line. Type the Mac password one last time when asked.</p>
+<pre><code>type &quot;%USERPROFILE%\.ssh\id_ed25519.pub&quot; | ssh sam@192.168.1.50 &quot;mkdir -p ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys&quot;
+</code></pre>
+</li>
+<li><p>Test it. This should connect without asking for the Mac password:</p>
+<pre><code>ssh sam@192.168.1.50
+</code></pre>
+</li>
+</ol>
+<h3 id="g05-the-shortcut">The shortcut</h3>
+<p>Double-click <code>scripts\windows\4-use-a-key.cmd</code>. It explains each step, asks before it changes anything, and does not add the key twice.</p>
+<p>To undo a key later, open the file <code>~/.ssh/authorized_keys</code> on the Mac in a text editor and delete the line for your PC.</p>
+<h2 id="g05-part-4-send-the-project-to-the-mac">Part 4. Send the project to the Mac</h2>
+<p>The Mac needs its own copy of the project. Three folders are never sent, because the Mac makes its own: <code>node_modules</code>, <code>ios</code> and <code>build</code>.</p>
+<h3 id="g05-by-hand">By hand</h3>
+<p>These four lines pack the project into one file, copy it over, unpack it on the Mac, and tidy up. (A <strong>tar</strong> file is like a zip: many files in one.)</p>
+<pre><code>tar -cf trust-path.tar --exclude=node_modules --exclude=ios --exclude=build --exclude=trust-path.tar .
+scp trust-path.tar sam@192.168.1.50:
+ssh sam@192.168.1.50 &quot;mkdir -p trust-path &amp;&amp; tar -xf trust-path.tar -C trust-path &amp;&amp; rm trust-path.tar&quot;
+del trust-path.tar
+</code></pre>
+<p><code>scp</code> means &quot;secure copy&quot;. It copies a file to the other computer over SSH. Do not leave off the <code>:</code> at the end of the second line.</p>
+<h3 id="g05-the-shortcut">The shortcut</h3>
+<p>Double-click <code>scripts\windows\send-to-mac.cmd</code>.</p>
+<pre><code>== Sending the project to sam@192.168.1.50 ==
+  81 files, 1.9 MB. Not sent: node_modules, ios, build (the Mac makes its own).
+  OK    Sent.
+</code></pre>
+<p>The shortcut also remembers what it sent last time. If you have deleted a file on the PC since then, it deletes that one file on the Mac too, so the two copies stay the same. And it refuses to send into a folder on the Mac that already has other things in it, so it cannot overwrite someone&#39;s files by mistake.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>A delivery truck brings what is on today&#39;s list. It does not empty the whole store first. It also takes back the one item you canceled.</p>
+</blockquote>
+<h2 id="g05-part-5-build-on-the-mac">Part 5. Build on the Mac</h2>
+<h3 id="g05-by-hand">By hand</h3>
+<ol>
+<li><p>Connect:</p>
+<pre><code>ssh sam@192.168.1.50
+</code></pre>
+</li>
+<li><p>You are on the Mac now. Go to the project and run the two Mac scripts from <a href="#g04">Guide 4</a>:</p>
+<pre><code>cd trust-path
+sh scripts/mac/2-setup.sh
+sh scripts/mac/3-run-in-simulator.sh
+exit
+</code></pre>
+<p>The first time is slow: it downloads the packages, makes the Xcode project, and Xcode&#39;s first build downloads Capacitor.</p>
+</li>
+<li><p>Back on Windows, fetch the picture the Mac took of the pretend iPhone, and open it:</p>
+<pre><code>scp sam@192.168.1.50:trust-path/build/simulator.png .
+start simulator.png
+</code></pre>
+</li>
+</ol>
+<h3 id="g05-the-shortcut">The shortcut</h3>
+<p>Double-click <code>scripts\windows\5-build-on-mac.cmd</code>. It sends the newest files, runs the build on the Mac, shows you what the Mac says while it works, and brings the picture back:</p>
+<pre><code>== Building on the Mac ==
+  From here on, the Mac is doing the work and this window shows what it says.
+  …
+  OK    The game is running on iPhone 17
+  NOTE  Its window could not be shown from here. That is normal when you are connected from another computer.
+  OK    A picture of its screen is in build/simulator.png
+
+== Bringing the results back ==
+  OK    A picture of the pretend iPhone&#39;s screen is in build/from-mac/simulator.png
+</code></pre>
+<p>The picture opens by itself. If you see the title screen of The Trust Path in it, the app was built and it runs.</p>
+<p>If the build fails, the lines with <code>error:</code> are shown, and Xcode&#39;s full report is saved on your PC as <code>build\from-mac\xcodebuild.log</code>. <a href="#g09">Guide 9</a> lists the usual causes.</p>
+<h2 id="g05-part-6-see-the-mac-39-s-screen">Part 6. See the Mac&#39;s screen</h2>
+<p>A picture proves the app runs. To <em>play</em> it on the pretend iPhone, or to click in Xcode (you must, to put the app on a real iPhone), you need to see the Mac&#39;s screen from Windows.</p>
+<p><strong>On the Mac (once):</strong> System Settings &gt; General &gt; Sharing. Click the <strong>(i)</strong> next to <strong>Screen Sharing</strong> and turn it on. Windows viewers are not made by Apple, so also turn on <strong>VNC viewers may control screen with password</strong> and set a password. (If <strong>Remote Management</strong> is on, turn it off first. The Mac allows only one of the two.) Apple&#39;s page: <a href="https://support.apple.com/guide/mac-help/mh11848" target="_blank" rel="noopener">https://support.apple.com/guide/mac-help/mh11848</a>.</p>
+<p><strong>On Windows:</strong> install a <strong>VNC viewer</strong> app. Ask a grown-up to help choose one. Open it, type the Mac&#39;s address, and enter the password you set.</p>
+<p>A rented Mac usually comes with its own way to see the screen. Use what the company tells you.</p>
+<p>Once you can see the Mac&#39;s screen, open Xcode there and open this file: <code>trust-path/ios/App/App.xcodeproj</code>.</p>
+<h2 id="g05-the-daily-loop">The daily loop</h2>
+<ol>
+<li>Change the game on your PC.</li>
+<li>Try it in the browser (<code>scripts\windows\2-play-in-browser.cmd</code>).</li>
+<li>Double-click <code>scripts\windows\5-build-on-mac.cmd</code>.</li>
+<li>Look at the picture that comes back.</li>
+</ol>
+<h2 id="g05-other-shortcuts">Other shortcuts</h2>
+<div class="table"><table><thead><tr><th>Script</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>scripts\windows\check-mac.cmd</code></td><td>Sends the project, then runs the checkup from Guide 2 on the Mac</td></tr>
+<tr><td><code>scripts\windows\open-mac-command-line.cmd</code></td><td>Connects and puts you in the project folder on the Mac. Type <code>exit</code> to come back.</td></tr>
+<tr><td><code>scripts\windows\set-app-id.cmd</code></td><td>Gives the app its own ID. Run it on the PC <strong>before the first build</strong>, then build.</td></tr>
+</tbody></table></div>
+<p>A note about the app ID: the Mac copies it into the Xcode project the first time it builds. If you change the ID after that, also run this once on the Mac (through <code>open-mac-command-line.cmd</code>):</p>
+<pre><code>sh scripts/mac/set-app-id.sh com.yourname.trustpath
+</code></pre>
+<p class="next"><strong>Next</strong> <a href="#g06">Put it on a real iPhone</a></p>
+</section>
+
+<section class="guide" id="g06">
+<h1>6. Put it on a real iPhone</h1>
+<p>So far the app has run on a pretend iPhone. This guide puts it on a real one.</p>
+<p>There are two ways.</p>
+<div class="table"><table><thead><tr><th></th><th>Way 1: with a cable</th><th>Way 2: TestFlight</th></tr></thead><tbody>
+<tr><td>Cost</td><td>Free</td><td>Apple&#39;s paid developer program</td></tr>
+<tr><td>Whose iPhone</td><td>Your own</td><td>Yours, and people you invite</td></tr>
+<tr><td>Where the Mac is</td><td>Next to the iPhone</td><td>Anywhere</td></tr>
+<tr><td>How long it lasts</td><td>7 days, then build again</td><td>About 3 months for each build</td></tr>
+<tr><td>Who can set it up</td><td>You, with an Apple Account</td><td>An adult</td></tr>
+</tbody></table></div>
+<p>Most people start with Way 1.</p>
+<h2 id="g06-before-you-start">Before you start</h2>
+<ul>
+<li><p>The app runs on a pretend iPhone (<a href="#g04">Guide 4</a> or <a href="#g05">Guide 5</a>).</p>
+</li>
+<li><p>The app has <strong>your own app ID</strong>, not the sample <code>com.example.trustpath</code>. Apple gives each ID to one person only, so the sample will not work for you. If you have not changed it yet:</p>
+<pre><code>sh scripts/mac/set-app-id.sh com.yourname.trustpath
+</code></pre>
+</li>
+<li><p>You can see the Mac&#39;s screen. These steps are clicks in Xcode. (From Windows, that means Part 6 of Guide 5.)</p>
+</li>
+<li><p>The iPhone runs iOS 15 or newer and you know its passcode.</p>
+</li>
+<li><p>A grown-up is OK with you using an <strong>Apple Account</strong> in Xcode.</p>
+</li>
+</ul>
+<h2 id="g06-way-1-with-a-cable-and-a-free-apple-account">Way 1: with a cable and a free Apple Account</h2>
+<h3 id="g06-step-1-sign-in-to-xcode">Step 1. Sign in to Xcode</h3>
+<ol>
+<li>In Xcode, open the <strong>Xcode</strong> menu and choose <strong>Settings</strong>.</li>
+<li>Click <strong>Apple Accounts</strong>. (Older versions call this tab <strong>Accounts</strong>.)</li>
+<li>Click <strong>+</strong>, choose <strong>Apple Account</strong>, and sign in.</li>
+</ol>
+<p>Type the password yourself, or have your grown-up type it. Never type an Apple Account password into anything except Apple&#39;s own window.</p>
+<h3 id="g06-step-2-open-the-project">Step 2. Open the project</h3>
+<pre><code>sh scripts/mac/4-open-in-xcode.sh
+</code></pre>
+<p>This also syncs your newest game files.</p>
+<h3 id="g06-step-3-sign-the-app">Step 3. Sign the app</h3>
+<ol>
+<li><p>In the list on the left, click the blue <strong>App</strong> at the very top.</p>
+</li>
+<li><p>In the middle, under <strong>TARGETS</strong>, click <strong>App</strong>.</p>
+</li>
+<li><p>Click the <strong>Signing &amp; Capabilities</strong> tab.</p>
+</li>
+<li><p>If you see a button named <strong>Set Up Signing</strong>, click it. Choose your <strong>Team</strong>. With a free account it is your name followed by <strong>(Personal Team)</strong>. Check that the <strong>Bundle Identifier</strong> is your own app ID, then click <strong>Set Up</strong>.</p>
+<p>If there is no such button, check the box <strong>Automatically manage signing</strong> and choose your <strong>Team</strong> from the menu.</p>
+</li>
+</ol>
+<blockquote class="example school"><p><span class="tag">School example</span>This is the grown-up signing your permission slip. &quot;Team&quot; is who is signing. &quot;Bundle Identifier&quot; is which trip the slip is for.</p>
+</blockquote>
+<h3 id="g06-step-4-connect-the-iphone">Step 4. Connect the iPhone</h3>
+<ol>
+<li>Plug the iPhone into the Mac with a cable and unlock it.</li>
+<li>The iPhone asks <strong>Trust This Computer?</strong> Tap <strong>Trust</strong> and enter the passcode.</li>
+<li>Tell Xcode about the phone:<ul>
+<li><strong>Xcode 27:</strong> choose <strong>Xcode &gt; Open Developer Tool &gt; Device Hub</strong>. Click your iPhone in the list. If a <strong>Pair</strong> button appears, click it and follow what it says.</li>
+<li><strong>Xcode 26:</strong> choose <strong>Window &gt; Devices and Simulators</strong>. Your iPhone appears in the list after a moment.</li>
+</ul>
+</li>
+</ol>
+<h3 id="g06-step-5-turn-on-developer-mode-on-the-iphone">Step 5. Turn on Developer Mode on the iPhone</h3>
+<p>An iPhone does not run home-made apps until you tell it that you are the one making them.</p>
+<ol>
+<li>On the iPhone, open <strong>Settings &gt; Privacy &amp; Security</strong>.</li>
+<li>Scroll down to <strong>Developer Mode</strong> and turn it on. (It only appears after Step 4.)</li>
+<li>Tap <strong>Restart</strong>.</li>
+<li>When the iPhone comes back, it asks once more. Confirm, and enter the passcode.</li>
+</ol>
+<blockquote class="example school"><p><span class="tag">School example</span>A visitor has to sign in at the front office and wear a badge before walking the halls. Developer Mode is the iPhone handing your app a visitor badge.</p>
+</blockquote>
+<h3 id="g06-step-6-run-it">Step 6. Run it</h3>
+<ol>
+<li>At the top of the Xcode window, click the device name and pick <strong>your iPhone</strong> instead of a pretend one.</li>
+<li>Press <strong>Run</strong> (the triangle).</li>
+<li>Keep the iPhone unlocked. The first build for a phone takes a few minutes.</li>
+</ol>
+<p>The first time, the iPhone may say <strong>Untrusted Developer</strong> instead of opening the app. That is expected:</p>
+<ol>
+<li>Make sure the iPhone is on the internet.</li>
+<li>On the iPhone, open <strong>Settings &gt; General &gt; VPN &amp; Device Management</strong>.</li>
+<li>Under <strong>Developer App</strong>, tap your Apple Account, then tap <strong>Trust</strong>.</li>
+<li>Press <strong>Run</strong> in Xcode again, or tap the app&#39;s icon.</li>
+</ol>
+<p>You should see the Trust Path icon on the Home Screen, and the game opens when you tap it.</p>
+<h3 id="g06-what-a-free-account-cannot-do">What a free account cannot do</h3>
+<p>Apple sets these limits on free accounts:</p>
+<ul>
+<li>The app stops opening after <strong>7 days</strong>. To get it back, plug in and press <strong>Run</strong> again. Your saved game is kept.</li>
+<li>Up to <strong>3</strong> home-made apps on one iPhone at a time.</li>
+<li>Up to <strong>10</strong> new app IDs every 7 days. So pick one ID and keep it.</li>
+</ul>
+<blockquote class="example store"><p><span class="tag">Store example</span>Milk has a date on it. After that date the store has to bring fresh milk. A free build is fresh for 7 days.</p>
+</blockquote>
+<h3 id="g06-after-you-change-the-game">After you change the game</h3>
+<pre><code>sh scripts/mac/4-open-in-xcode.sh
+</code></pre>
+<p>Then press <strong>Run</strong> with your iPhone chosen. The script syncs first, so the app gets your newest files.</p>
+<p>After the first time you may not need the cable. If the iPhone and the Mac are on the same Wi-Fi, Xcode can often find the phone without it.</p>
+<h2 id="g06-way-2-when-the-mac-is-far-away">Way 2: when the Mac is far away</h2>
+<p>You cannot plug an iPhone into a rented Mac in another city. For that, Apple has <strong>TestFlight</strong>: Xcode sends the app to Apple, and Apple delivers it to an iPhone through a free app called TestFlight.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>Free samples. Before a new snack goes on the shelf for everyone, the store hands it to a few invited tasters. TestFlight is the sample table.</p>
+</blockquote>
+<p>TestFlight needs the <strong>Apple Developer Program</strong>. Apple lists it at 99 US dollars a year, and the person who joins has to be an adult. So this is a job for a parent, guardian or teacher.</p>
+<p>The steps, in short:</p>
+<ol>
+<li>The adult joins at <a href="https://developer.apple.com/programs/" target="_blank" rel="noopener">https://developer.apple.com/programs/</a> and signs in to Xcode with that account.</li>
+<li>In Xcode, choose the adult&#39;s team in <strong>Signing &amp; Capabilities</strong>.</li>
+<li>At the top of the window choose <strong>Any iOS Device</strong>, then <strong>Product &gt; Archive</strong>.</li>
+<li>When the archive is ready, click <strong>Distribute App</strong> and follow Xcode&#39;s steps to send it to Apple.</li>
+<li>On the iPhone, install the <strong>TestFlight</strong> app from the App Store and accept the invitation.</li>
+</ol>
+<p>Apple changes these screens from time to time, so follow Apple&#39;s own guide for the details: <a href="https://developer.apple.com/testflight/" target="_blank" rel="noopener">https://developer.apple.com/testflight/</a>.</p>
+<h2 id="g06-putting-it-in-the-app-store">Putting it in the App Store</h2>
+<p>That is a bigger project than these guides cover. It also needs the paid program, plus screenshots, a description, a privacy form and Apple&#39;s review. One thing in your favor: everything borrowed in this game may be shared. The Bible text is the World English Bible, which is in the public domain, and Three.js, Socket.io and the three fonts come with licenses that allow it. Their license files are inside <code>public/vendor</code> and <code>public/fonts</code>.</p>
+<p class="next"><strong>Next</strong> <a href="#g07">Play together</a></p>
+</section>
+
+<section class="guide" id="g07">
+<h1>7. Play together</h1>
+<p>Two to six people can walk the path in one room. This guide shows how to set that up at home or in a classroom, in a browser or in the iPhone app.</p>
+<h2 id="g07-how-it-works">How it works</h2>
+<p>One computer runs a small program called the <strong>game server</strong>. Every player&#39;s device talks to that one computer. The server keeps the shared score and tells everyone what the others did.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>A quiz game where the teacher keeps score on the whiteboard. Every team tells the teacher its answer, and the whole class can see the board. If each team kept its own score, the numbers would never match.</p>
+</blockquote>
+<pre><code>   phone  ---\
+   phone  ----+---&gt;  the computer running the game server  (one scoreboard for everyone)
+   laptop ---/
+</code></pre>
+<p>The iPhone app has the whole game inside it, but <strong>not</strong> the server. That is why the app asks where the server is.</p>
+<h2 id="g07-step-1-start-the-server">Step 1. Start the server</h2>
+<p>Use any computer on the Wi-Fi: the Windows PC or the Mac.</p>
+<ul>
+<li>Windows: double-click <code>scripts\windows\2-play-in-browser.cmd</code></li>
+<li>Mac: <code>sh scripts/mac/play-in-browser.sh</code></li>
+<li>Or by hand, in the project folder: <code>npm start</code></li>
+</ul>
+<p>You should see:</p>
+<pre><code>The Trust Path is running.
+  On this computer:   http://localhost:3000
+  On the same Wi-Fi:  http://192.168.1.20:3000
+</code></pre>
+<p>The <strong>Wi-Fi line</strong> is the one the other players need. Your numbers will be different. Leave this window open for as long as you play.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>The address is like &quot;Aisle 7, shelf 3&quot;. The numbers with dots say which computer. The <code>3000</code> after the colon says which door on that computer.</p>
+</blockquote>
+<h2 id="g07-step-2-everyone-joins">Step 2. Everyone joins</h2>
+<p>Every device has to be on the <strong>same Wi-Fi</strong> as the computer running the server.</p>
+<h3 id="g07-in-a-web-browser-any-phone-tablet-or-computer">In a web browser (any phone, tablet or computer)</h3>
+<ol>
+<li>Open the browser and type the Wi-Fi address, for example <code>http://192.168.1.20:3000</code>.</li>
+<li>Type your name and tap <strong>Walk together</strong>.</li>
+<li>Everyone types the same <strong>room code</strong>. It can be any 3 to 6 letters or numbers, such as <code>EDEN</code>. The first person to use a code creates the room.</li>
+<li>Tap <strong>Join or start the room</strong>.</li>
+</ol>
+<h3 id="g07-in-the-iphone-app">In the iPhone app</h3>
+<ol>
+<li>Open the app, type your name, and tap <strong>Walk together</strong>.</li>
+<li>In <strong>Game server address</strong>, type the Wi-Fi address. You can leave off <code>http://</code> and the app will add it.</li>
+<li>Type the same room code as everyone else and tap <strong>Join or start the room</strong>.</li>
+<li>The first time, the iPhone asks whether the app may find devices on your local network. Tap <strong>Allow</strong>, then tap <strong>Join or start the room</strong> once more.</li>
+</ol>
+<p>The app remembers the address for next time.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>The local-network question is a hall pass. Without it the app must stay in its own classroom. With it, the app may walk down the hall to the room where the server is.</p>
+</blockquote>
+<h3 id="g07-two-ways-to-play">Two ways to play</h3>
+<p>The first player picks one when making the room:</p>
+<ul>
+<li><strong>Together</strong>: one shared path and one shared Trust meter. An answer by anyone counts for everyone.</li>
+<li><strong>Friendly race</strong>: everyone answers alone, and the scores are compared at the end.</li>
+</ul>
+<h2 id="g07-if-someone-cannot-join">If someone cannot join</h2>
+<p>Try these in order.</p>
+<ol>
+<li><strong>Same Wi-Fi?</strong> A phone on mobile data, or on a guest network, cannot reach the computer.</li>
+<li><strong>Is the server still running?</strong> Look at its window. If it was closed, start it again.</li>
+<li><strong>Right address?</strong> Use the Wi-Fi line, not <code>localhost</code>. <code>localhost</code> always means &quot;this device&quot;, so on a phone it points at the phone.</li>
+<li><strong>Windows firewall.</strong> The first time the server starts, Windows asks whether to allow it. If someone clicked Cancel, see <a href="#g09">Guide 9</a>, &quot;A phone cannot open the game&quot;.</li>
+<li><strong>iPhone app only:</strong> open the iPhone&#39;s <strong>Settings &gt; Privacy &amp; Security &gt; Local Network</strong> and make sure <strong>Trust Path</strong> is switched on.</li>
+<li><strong>School or library Wi-Fi.</strong> Many of these networks stop devices from talking to each other on purpose. Nothing is broken. Ask the teacher or the person who runs the network, or use a home Wi-Fi.</li>
+</ol>
+<p>A quick test that separates &quot;network problem&quot; from &quot;app problem&quot;: open the Wi-Fi address in Safari on the same iPhone. If Safari cannot load the game either, the problem is the network, not the app.</p>
+<h2 id="g07-friends-who-are-far-away">Friends who are far away</h2>
+<p>A server on your home Wi-Fi can only be reached from inside your home. For friends in other houses, the server has to run on a computer on the internet, at an address that starts with <code>https://</code>. Setting that up is a job for a grown-up who knows web hosting. <code>README.md</code> has a short note on it.</p>
+<p>When you have such an address, type it into the app&#39;s <strong>Game server address</strong> box just the same, for example <code>https://trust-path.example.com</code>.</p>
+<h2 id="g07-no-mac-at-all">No Mac at all</h2>
+<p>Without a Mac you cannot build the app. But an iPhone can still play in its browser, and you can put a shortcut on the Home Screen:</p>
+<ol>
+<li>Start the server and open the Wi-Fi address in <strong>Safari</strong> on the iPhone.</li>
+<li>Tap the <strong>Share</strong> button (the square with an arrow pointing up).</li>
+<li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+</ol>
+<p>You get a Trust Path icon on the Home Screen. It is a shortcut to the web page, not a real app, so it only works while the server is running and the iPhone is on the same Wi-Fi.</p>
+<h2 id="g07-what-has-been-tried">What has been tried</h2>
+<p>Joining through a typed server address was tested in a desktop browser set up to behave like the app, with two players in one room. It has <strong>not</strong> been tried in the real app on a real iPhone. If the app will not connect and Safari on the same phone will, please treat that as a bug in this project, and play in Safari meanwhile.</p>
+<p class="next"><strong>Next</strong> <a href="#g08">Make it yours</a></p>
+</section>
+
+<section class="guide" id="g08">
+<h1>8. Make it yours</h1>
+<p>Small changes that make the app your own. Each one says where to make the change and how to see it.</p>
+<p>A reminder first:</p>
+<ul>
+<li>Changes to the <strong>game</strong> (words, colors, questions) show in the <strong>browser</strong> as soon as you reload the page.</li>
+<li>Nothing shows in the <strong>app</strong> until you build again. On a Mac that is <code>sh scripts/mac/3-run-in-simulator.sh</code>. From Windows it is <code>scripts\windows\5-build-on-mac.cmd</code>.</li>
+</ul>
+<h2 id="g08-the-name-under-the-icon">The name under the icon</h2>
+<ol>
+<li><p>Open <code>capacitor.config.json</code>.</p>
+</li>
+<li><p>Change <code>appName</code>:</p>
+<pre><code>&quot;appName&quot;: &quot;Trust Path&quot;,
+</code></pre>
+</li>
+<li><p>Build again.</p>
+</li>
+</ol>
+<p>Keep it short. An iPhone has room for about 12 letters under an icon. A longer name gets cut off with three dots.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>A name tag sticker. &quot;Alexander the Great&quot; does not fit. &quot;Alex&quot; does.</p>
+</blockquote>
+<h2 id="g08-the-app-icon">The app icon</h2>
+<p>The icon is the file <code>ios-resources/icon-1024.png</code>.</p>
+<ol>
+<li><p>Make your own picture. It must be a <strong>PNG</strong> file, exactly <strong>1024 by 1024</strong> dots, with <strong>no see-through parts</strong>. Leave the corners square. The iPhone rounds them for you.</p>
+</li>
+<li><p>Save it over <code>ios-resources/icon-1024.png</code>, with the same name.</p>
+</li>
+<li><p>Run the checker. It measures the picture and looks for see-through parts:</p>
+<pre><code>npm test
+</code></pre>
+</li>
+<li><p>Build again.</p>
+</li>
+</ol>
+<p>If the pretend iPhone still shows the old icon, delete the app from it (press and hold the icon, then <strong>Remove App</strong>) and build once more. iPhones hold on to old icons for a while.</p>
+<p>Keep important things away from the edges, and avoid small words. An icon is often shown the size of a thumbnail.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>The front of the cereal box. You can spot your favorite from the far end of the aisle because the picture is simple and big.</p>
+</blockquote>
+<p>The project&#39;s own icon was drawn as <code>ios-resources/icon.svg</code>, a drawing made of shapes that you can open in a text editor. If you change it, turn it back into the PNG files with:</p>
+<pre><code>npm install --no-save sharp
+node tools/make-icons.mjs
+</code></pre>
+<h2 id="g08-the-opening-picture">The opening picture</h2>
+<p>For a second while the app starts, the iPhone shows <code>ios-resources/splash-2732.png</code>. The rules are the same as for the icon, but the size is <strong>2732 by 2732</strong>. The iPhone crops it to fit the screen, so keep what matters in the middle. Make its edges the same dark blue as the game (<code>#0b1024</code>) so the change from picture to game is smooth.</p>
+<h2 id="g08-the-app-id">The app ID</h2>
+<p>See <a href="#g04">Guide 4</a>, Step 2. The shortcut changes it everywhere at once:</p>
+<pre><code>sh scripts/mac/set-app-id.sh com.yourname.trustpath
+</code></pre>
+<p>Pick it once and keep it. To an iPhone, an app with a new ID is a different app, with its own saved game.</p>
+<h2 id="g08-the-colors">The colors</h2>
+<p>All the colors of the buttons, cards and meters are set at the top of <code>public/css/style.css</code>:</p>
+<pre><code>--deep: #0b1024;      /* night before light: backgrounds */
+--ink: #151c3a;       /* raised panels */
+--word: #fff8e7;      /* text */
+--light: #ffe6a3;     /* first light: accent, &quot;trust God&quot; */
+--self: #8fa0c8;      /* cool slate: &quot;trust self&quot; */
+</code></pre>
+<p>Each <code>#</code> and six letters or digits is one color. Search the web for &quot;color picker&quot;, choose a color, and copy its code. Change one line, save, and reload the browser.</p>
+<p>Keep the text color and the background color far apart, one light and one dark, or the words become hard to read.</p>
+<h2 id="g08-the-questions-and-the-story">The questions and the story</h2>
+<p>Everything the game says is in <code>public/js/content/scenes.js</code>. <a href="#g03">Guide 3</a> shows how to change the words of a question.</p>
+<p>To add a question, an orb or a whole scene, follow &quot;Adding content&quot; in <code>README.md</code>. It lists the rules, such as &quot;exactly one answer is the right one&quot; and &quot;the weights add up to 100&quot;. After any change there, run:</p>
+<pre><code>npm test
+</code></pre>
+<p>Bible verses are never typed by hand in this project. You write the reference, such as <code>&quot;Proverbs 3:5-6&quot;</code>, and a script copies the exact words from a Bible text file. <code>README.md</code> explains that too.</p>
+<h2 id="g08-how-the-game-feels">How the game feels</h2>
+<p><code>public/js/config.js</code> has the numbers for running speed, jump height, how fast the view turns, and more. Each line has a note saying what it does. Change one number at a time and try it.</p>
+<h2 id="g08-the-version-number">The version number</h2>
+<p>When you share a new version through TestFlight, Apple wants a higher number than last time. In Xcode, click the blue <strong>App</strong>, then <strong>App</strong> under TARGETS, then the <strong>General</strong> tab. <strong>Version</strong> is the number people see, like 1.1. <strong>Build</strong> is a counter that goes up by one each time you send a build to Apple.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>The edition of a textbook. &quot;Third edition&quot; tells you it is newer than the second.</p>
+</blockquote>
+<h2 id="g08-a-good-habit">A good habit</h2>
+<p>Change one thing, then try it. If you change five things and the game breaks, you have five suspects. If you change one, you know who did it.</p>
+<p class="next"><strong>Next</strong> <a href="#g09">Fixing problems</a></p>
+</section>
+
+<section class="guide" id="g09">
+<h1>9. Fixing problems</h1>
+<p>Things go wrong for everyone. Find the heading that matches what you see, and try the steps under it.</p>
+<p>Three habits fix half of all problems:</p>
+<ol>
+<li><strong>Read the message.</strong> The last few lines usually say what is wrong, in words.</li>
+<li><strong>Run the checkup.</strong> <code>node tools/app.mjs check</code> (or <code>1-check</code> in the scripts folders) looks for the common causes.</li>
+<li><strong>Close the command window and open a new one.</strong> A window opened before you installed something does not know about it.</li>
+</ol>
+<blockquote class="example school"><p><span class="tag">School example</span>When a math answer is wrong, you do not start the whole worksheet over. You go back one line at a time until you find the slip. Do the same here: find the <em>first</em> message that looks like an error, not the last.</p>
+</blockquote>
+<h2 id="g09-on-any-computer">On any computer</h2>
+<h3 id="g09-node-is-not-recognized-or-command-not-found-node">&quot;node is not recognized&quot; or &quot;command not found: node&quot;</h3>
+<p>Node.js is not installed, or this window is older than the install.</p>
+<ul>
+<li>Install the LTS version from <a href="https://nodejs.org" target="_blank" rel="noopener">https://nodejs.org</a> (<a href="#g02">Guide 2</a>, Part 2).</li>
+<li>Close the command window and open a new one.</li>
+</ul>
+<h3 id="g09-in-powershell-npm-ps1-cannot-be-loaded-because-running-scripts-is-disabled">In PowerShell: &quot;npm.ps1 cannot be loaded because running scripts is disabled&quot;</h3>
+<p>Windows PowerShell is blocking npm&#39;s script. Nothing is wrong with the project.</p>
+<ul>
+<li>Use <strong>Command Prompt</strong> instead: click Start, type <code>cmd</code>, press Enter. These guides are written for Command Prompt.</li>
+</ul>
+<h3 id="g09-windows-shows-a-warning-when-i-double-click-a-script">Windows shows a warning when I double-click a script</h3>
+<p>Windows warns about files that came from the internet.</p>
+<ul>
+<li>Click <strong>More info</strong>, then <strong>Run anyway</strong>, or <strong>Run</strong> if that is the button you see.</li>
+<li>To stop the warning for one script: right-click that file, choose <strong>Properties</strong>, check <strong>Unblock</strong>, and click <strong>OK</strong>.</li>
+</ul>
+<h3 id="g09-npm-install-stops-with-errors"><code>npm install</code> stops with errors</h3>
+<ul>
+<li>Check that the computer is on the internet.</li>
+<li>On a school network, downloads may be blocked. Ask the teacher, or do this step at home.</li>
+<li>Try again. A download that stopped halfway usually works the second time.</li>
+</ul>
+<h3 id="g09-npm-test-shows-an-error-after-i-changed-the-game"><code>npm test</code> shows an error after I changed the game</h3>
+<p>Read the lines above the error. It names what is wrong.</p>
+<ul>
+<li>A question with no right answer, or with two.</li>
+<li>A verse that the game has no text for.</li>
+<li>A missing comma, bracket or quotation mark in <code>scenes.js</code>. Your editor often marks the spot in red.</li>
+<li>A new icon that is the wrong size or has see-through parts (<a href="#g08">Guide 8</a>).</li>
+</ul>
+<h3 id="g09-the-browser-shows-the-old-game-after-i-changed-a-file">The browser shows the old game after I changed a file</h3>
+<ul>
+<li>Did you <strong>save</strong> the file?</li>
+<li>Reload the page. If that is not enough, hold <strong>Shift</strong> and reload, which makes the browser fetch everything fresh.</li>
+</ul>
+<h3 id="g09-a-phone-cannot-open-the-game">A phone cannot open the game</h3>
+<p>The phone shows a blank page or &quot;cannot connect&quot; for an address like <code>http://192.168.1.20:3000</code>.</p>
+<ul>
+<li>The phone and the computer have to be on the <strong>same Wi-Fi</strong>. Mobile data does not count.</li>
+<li>The server window has to stay open.</li>
+<li>Use the <strong>Wi-Fi line</strong> the server printed, not <code>localhost</code>.</li>
+<li><strong>Windows firewall:</strong> if someone clicked Cancel when Windows asked about Node.js, Windows keeps blocking it. Open Start, type <code>Allow an app through Windows Firewall</code>, find the line that starts with <strong>Node.js</strong> in the list, and check the box under <strong>Private</strong>. A grown-up may need to approve this.</li>
+<li><strong>School or library Wi-Fi</strong> often stops devices from talking to each other. That is on purpose. Try a home Wi-Fi.</li>
+<li>The computer&#39;s address can change from day to day. Read it again from the server window.</li>
+</ul>
+<h2 id="g09-on-the-mac">On the Mac</h2>
+<h3 id="g09-the-app-store-will-not-give-me-xcode">The App Store will not give me Xcode</h3>
+<p>The App Store offers the newest Xcode, and the newest Xcode needs a new version of macOS.</p>
+<ul>
+<li>Update macOS first: <strong>System Settings &gt; General &gt; Software Update</strong>. Then try the App Store again.</li>
+<li>If the Mac cannot be updated that far, this project also works with <strong>Xcode 26</strong>, which runs on macOS Sequoia 15.6 or later. A grown-up can download older versions of Xcode from Apple&#39;s developer site with a free Apple Account. Apple&#39;s list of which Xcode fits which macOS is at <a href="https://developer.apple.com/support/xcode/" target="_blank" rel="noopener">https://developer.apple.com/support/xcode/</a>.</li>
+</ul>
+<h3 id="g09-tool-39-xcodebuild-39-requires-xcode-but-active-developer-directory-is-a-command-line-tools-instance">&quot;tool &#39;xcodebuild&#39; requires Xcode, but active developer directory … is a command line tools instance&quot;</h3>
+<p>The Mac has only the small Command Line Tools selected, not the full Xcode app.</p>
+<ul>
+<li><p>If Xcode is not installed, install it from the App Store.</p>
+</li>
+<li><p>If it is installed, point the Mac at it. This asks for the Mac&#39;s password:</p>
+<pre><code>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+</code></pre>
+</li>
+</ul>
+<h3 id="g09-you-have-not-agreed-to-the-xcode-license-agreements">&quot;You have not agreed to the Xcode license agreements&quot;</h3>
+<ul>
+<li>Open Xcode once and click <strong>Agree</strong>. Or type <code>sudo xcodebuild -license accept</code> in Terminal.</li>
+</ul>
+<h3 id="g09-there-are-no-pretend-iphones">There are no pretend iPhones</h3>
+<p>The check says &quot;Xcode has no pretend iPhones&quot;, or the device list in Xcode has no iPhones.</p>
+<p>Xcode needs its <strong>iOS platform</strong>, which is a separate large download.</p>
+<ul>
+<li>In Xcode: <strong>Xcode &gt; Settings &gt; Components</strong>. Click <strong>Get</strong> next to <strong>iOS</strong>.</li>
+<li>Or in Terminal: <code>xcodebuild -downloadPlatform iOS</code></li>
+</ul>
+<h3 id="g09-node-js-was-not-found-on-this-mac-when-building-from-windows">&quot;Node.js was not found on this Mac&quot; (when building from Windows)</h3>
+<p>The Mac scripts look for Node.js in the usual places. If you installed it from <a href="https://nodejs.org" target="_blank" rel="noopener">https://nodejs.org</a>, it is in one of them.</p>
+<ul>
+<li>Check on the Mac itself: open Terminal and type <code>node -v</code>.</li>
+<li>If that works but the script still cannot find it, Node was installed in an unusual way. Installing the LTS version from nodejs.org, on top of what is there, fixes it.</li>
+</ul>
+<h3 id="g09-the-build-fails">The build fails</h3>
+<p>The script prints the lines that contain <code>error:</code> and saves everything Xcode said in <code>build/xcodebuild.log</code> (from Windows: <code>build\from-mac\xcodebuild.log</code>). Look for the first <code>error:</code> line.</p>
+<ul>
+<li><strong>Words like &quot;package&quot;, &quot;resolve&quot; or &quot;github&quot;:</strong> the first build downloads Capacitor from GitHub. Check the Mac&#39;s internet and run the build again.</li>
+<li><strong>&quot;No such module &#39;Capacitor&#39;&quot;:</strong> the same download did not finish. Run the build again. If it keeps happening, open the project in Xcode and choose <strong>File &gt; Packages &gt; Reset Package Caches</strong>.</li>
+<li><strong>&quot;Signing for &quot;App&quot; requires a development team&quot;:</strong> you are building for a real iPhone and have not chosen a team yet. <a href="#g06">Guide 6</a>, Step 3. (Pretend iPhones do not need a team.)</li>
+<li><strong>It worked before and now it does not:</strong> delete the <code>build</code> folder in the project and build again. That folder only holds things the build can make again.</li>
+<li><strong>Still stuck:</strong> run <code>sh scripts/mac/2-setup.sh</code> again. It is safe to repeat, and it puts back anything that is missing.</li>
+</ul>
+<p>A fresh start, if nothing else helps: delete the <code>ios</code> folder and the <code>build</code> folder, then run setup again. You will have to choose your signing team in Xcode again afterward.</p>
+<h3 id="g09-xcode-says-failed-to-register-bundle-identifier-or-is-not-available">Xcode says &quot;Failed to register bundle identifier&quot; or &quot;… is not available&quot;</h3>
+<p>Someone else already has that app ID. It is probably still the sample.</p>
+<ul>
+<li>Choose your own: <code>sh scripts/mac/set-app-id.sh com.yourname.trustpath</code>. Add something that makes it yours, such as your family name.</li>
+</ul>
+<h3 id="g09-the-app-shows-the-old-version-of-the-game">The app shows the old version of the game</h3>
+<p>You changed the game but did not sync. Xcode&#39;s <strong>Run</strong> button builds the app, but it does not copy your new game files in.</p>
+<ul>
+<li>Run <code>sh scripts/mac/sync.sh</code>, then press <strong>Run</strong> again.</li>
+<li>Or use <code>sh scripts/mac/3-run-in-simulator.sh</code> or <code>4-open-in-xcode.sh</code>. Both sync first.</li>
+</ul>
+<h3 id="g09-the-app-opens-to-a-blank-screen">The app opens to a blank screen</h3>
+<ul>
+<li>Sync and run again (see above).</li>
+<li>Run <code>npm test</code> and try the game in a browser. If the browser version is broken, fix that first. The app shows the same pages.</li>
+<li>In Xcode, look at the gray area at the bottom of the window while the app runs. Lines that start with a red mark or contain <code>Error</code> say what went wrong.</li>
+</ul>
+<h2 id="g09-on-the-iphone">On the iPhone</h2>
+<h3 id="g09-developer-mode-is-not-in-settings">Developer Mode is not in Settings</h3>
+<p>It only appears after the iPhone has met Xcode.</p>
+<ul>
+<li>Plug the iPhone into the Mac, unlock it, tap <strong>Trust</strong>, and do Step 4 of <a href="#g06">Guide 6</a>. Then look in <strong>Settings &gt; Privacy &amp; Security</strong> again, at the very bottom.</li>
+</ul>
+<h3 id="g09-untrusted-developer">&quot;Untrusted Developer&quot;</h3>
+<ul>
+<li><strong>Settings &gt; General &gt; VPN &amp; Device Management</strong>. Under <strong>Developer App</strong>, tap your account, then <strong>Trust</strong>. The iPhone has to be on the internet for this.</li>
+</ul>
+<h3 id="g09-the-app-worked-last-week-and-now-it-will-not-open">The app worked last week and now it will not open</h3>
+<p>A free Apple Account signs an app for 7 days.</p>
+<ul>
+<li>Plug the iPhone into the Mac and press <strong>Run</strong> in Xcode again. Your saved game is still there.</li>
+</ul>
+<h3 id="g09-xcode-says-the-maximum-number-of-apps-has-been-reached">Xcode says the maximum number of apps has been reached</h3>
+<p>A free account allows 3 home-made apps on one iPhone.</p>
+<ul>
+<li>Delete one you no longer need from the iPhone and run again.</li>
+</ul>
+<h3 id="g09-xcode-cannot-see-my-iphone">Xcode cannot see my iPhone</h3>
+<ul>
+<li>Unlock the iPhone and keep it unlocked.</li>
+<li>Unplug the cable and plug it in again. Try another cable. Some cables only charge.</li>
+<li>Look for the <strong>Trust This Computer?</strong> question on the iPhone.</li>
+<li>In Xcode 27, open <strong>Device Hub</strong>, select the iPhone, and follow what it says. If it is listed but not working, Control-click it, choose <strong>Unpair</strong>, and pair it again.</li>
+<li>Make sure Developer Mode is on.</li>
+</ul>
+<h3 id="g09-there-is-no-sound">There is no sound</h3>
+<ul>
+<li>Check the volume buttons, and check that the iPhone is not in <strong>Silent mode</strong>. Silent mode also quiets game sounds.</li>
+<li>Sound starts with your first tap in the game. That is a rule iPhones have for all web content.</li>
+<li>In the game&#39;s menu, check that it says <strong>Sound: on</strong>.</li>
+</ul>
+<h2 id="g09-playing-together">Playing together</h2>
+<h3 id="g09-could-not-reach-a-game-server-at">&quot;Could not reach a game server at …&quot;</h3>
+<p>Go through the list in <a href="#g07">Guide 7</a>, &quot;If someone cannot join&quot;. The quickest test: type the same address into Safari on that iPhone. If Safari cannot open it either, it is the network.</p>
+<h3 id="g09-the-iphone-never-asked-about-the-local-network-or-i-tapped-don-39-t-allow">The iPhone never asked about the local network, or I tapped Don&#39;t Allow</h3>
+<ul>
+<li><strong>Settings &gt; Privacy &amp; Security &gt; Local Network</strong>. Switch <strong>Trust Path</strong> on. Then try joining again.</li>
+</ul>
+<h3 id="g09-something-answered-but-it-is-not-a-trust-path-game-server">&quot;Something answered …, but it is not a Trust Path game server&quot;</h3>
+<p>The address points at a different device, such as the Wi-Fi router.</p>
+<ul>
+<li>Check the numbers, and the port after the colon. It is <code>3000</code> unless you changed it.</li>
+</ul>
+<h3 id="g09-that-room-is-full">&quot;That room is full&quot;</h3>
+<p>A room holds 6 players. Use a second room code for the others.</p>
+<h2 id="g09-reaching-the-mac-from-windows">Reaching the Mac from Windows</h2>
+<h3 id="g09-windows-does-not-know-ssh">Windows does not know ssh</h3>
+<ul>
+<li>Open <strong>Settings &gt; System &gt; Optional features</strong>. Click <strong>View features</strong>, search for <strong>OpenSSH Client</strong>, and install it. Then open a new Command Prompt. Microsoft&#39;s page: <a href="https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse" target="_blank" rel="noopener">https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse</a>.</li>
+</ul>
+<h3 id="g09-connection-timed-out-or-connection-refused">&quot;Connection timed out&quot; or &quot;Connection refused&quot;</h3>
+<p>The PC cannot find the Mac, or the Mac is not listening.</p>
+<ul>
+<li>Is the Mac on, and awake?</li>
+<li>Is <strong>Remote Login</strong> on? (<a href="#g05">Guide 5</a>, Part 1.)</li>
+<li>Are both on the same network (Road B)?</li>
+<li>Has the Mac&#39;s address changed? Look again in the Remote Login window on the Mac, then run <code>scripts\windows\3-connect-to-mac.cmd</code> to save the new one.</li>
+</ul>
+<h3 id="g09-permission-denied">&quot;Permission denied&quot;</h3>
+<p>The Mac answered, but did not accept you.</p>
+<ul>
+<li>Check the user name and the password. The password is the one for that account <strong>on the Mac</strong>.</li>
+<li>On the Mac, check that the account is in the <strong>Allow access for</strong> list under Remote Login.</li>
+</ul>
+<h3 id="g09-operation-not-permitted-on-the-mac">&quot;Operation not permitted&quot; on the Mac</h3>
+<p>A Mac protects its Documents, Desktop and Downloads folders from remote logins.</p>
+<ul>
+<li>Keep the project straight in the home folder, as <code>trust-path</code>. That is what the scripts use unless you tell them something else.</li>
+</ul>
+<h3 id="g09-warning-remote-host-identification-has-changed">&quot;WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED&quot;</h3>
+<p>Your PC remembers the Mac from the first visit, and the computer at that address now looks different. Usually the Mac was reset, or a different computer got that address. It can also mean something is wrong on the network.</p>
+<ul>
+<li><strong>Stop and ask a grown-up.</strong> Do not just make the warning go away.</li>
+<li>If you are sure why it changed, this makes the PC forget the old Mac, so it can meet the new one: <code>ssh-keygen -R 192.168.1.50</code> (use your Mac&#39;s address).</li>
+</ul>
+<h3 id="g09-it-keeps-asking-for-the-mac-39-s-password">It keeps asking for the Mac&#39;s password</h3>
+<ul>
+<li>Set up a key: <a href="#g05">Guide 5</a>, Part 3.</li>
+<li>If you made a key with a passphrase, the question you see is for the passphrase, not the Mac password.</li>
+</ul>
+<h3 id="g09-the-build-worked-but-no-window-appeared">The build worked but no window appeared</h3>
+<p>That is normal. The pretend iPhone runs on the Mac, and its window can only appear on the Mac&#39;s own screen. Look at the picture in <code>build\from-mac\simulator.png</code>, or see the Mac&#39;s screen (<a href="#g05">Guide 5</a>, Part 6).</p>
+<h2 id="g09-still-stuck">Still stuck?</h2>
+<p>Write down three things before you ask someone for help:</p>
+<ol>
+<li>Which guide and which step you were on.</li>
+<li>The exact command you typed.</li>
+<li>The exact message you got. Copy it, do not retell it.</li>
+</ol>
+<blockquote class="example store"><p><span class="tag">Store example</span>If you tell the store &quot;my thing is broken&quot;, they cannot help. If you bring the receipt and say &quot;this blender, bought Tuesday, makes this noise&quot;, they can.</p>
+</blockquote>
+<p class="next"><strong>Next</strong> <a href="#g10">Word list</a></p>
+</section>
+
+<section class="guide" id="g10">
+<h1>10. Word list</h1>
+<p>Every special word in these guides, in plain language. Each has a picture from school or the grocery store to help it stick.</p>
+<div class="table"><table><thead><tr><th>Word</th><th>What it means</th><th>Think of it as</th></tr></thead><tbody>
+<tr><td><strong>Address</strong> (IP address)</td><td>Where a computer is on a network. It looks like <code>192.168.1.20</code>.</td><td>The street address of the school.</td></tr>
+<tr><td><strong>App</strong></td><td>One sealed package an iPhone can install and show on the Home Screen.</td><td>A boxed product on the shelf.</td></tr>
+<tr><td><strong>App ID</strong> (bundle identifier)</td><td>The app&#39;s one-of-a-kind name, like <code>com.samrivera.trustpath</code>. No two apps share one.</td><td>The barcode on the box.</td></tr>
+<tr><td><strong>Apple Account</strong></td><td>The sign-in you use for Apple&#39;s services. Xcode uses it to sign your app.</td><td>Your library card.</td></tr>
+<tr><td><strong>Apple Developer Program</strong></td><td>Apple&#39;s paid membership for sharing apps with other people. An adult has to join.</td><td>Renting a table at the market so you can sell.</td></tr>
+<tr><td><strong>Browser</strong></td><td>The program that shows web pages: Safari, Chrome, Edge.</td><td>The projector that shows the slides.</td></tr>
+<tr><td><strong>Build</strong></td><td>To turn the project into a finished app. Also the finished thing itself.</td><td>Baking the cake from the recipe.</td></tr>
+<tr><td><strong>Capacitor</strong></td><td>The free tool that wraps the game&#39;s web pages in an iPhone app.</td><td>The box the cereal goes in.</td></tr>
+<tr><td><strong><code>cd</code></strong></td><td>The command that moves you into a folder.</td><td>Walking to the right classroom.</td></tr>
+<tr><td><strong>Command</strong></td><td>One line you type to tell the computer to do something.</td><td>An order at the deli counter.</td></tr>
+<tr><td><strong>Command window</strong></td><td>Where you type commands. Called Command Prompt on Windows and Terminal on a Mac.</td><td>The deli counter itself.</td></tr>
+<tr><td><strong>CSS</strong></td><td>The files that say how the game looks.</td><td>How your science-fair board is decorated: colors and lettering.</td></tr>
+<tr><td><strong>Developer Mode</strong></td><td>A switch on the iPhone that allows home-made apps.</td><td>A visitor badge from the front office.</td></tr>
+<tr><td><strong>Device Hub</strong></td><td>In Xcode 27, the window that shows pretend iPhones and real ones.</td><td>The room where the practice test is held.</td></tr>
+<tr><td><strong>Firewall</strong></td><td>The part of a computer that decides who may connect to it.</td><td>The hall monitor at the door.</td></tr>
+<tr><td><strong>Folder</strong></td><td>A place that holds files and other folders.</td><td>A binder with dividers.</td></tr>
+<tr><td><strong>Game server</strong></td><td>The program that keeps the shared score when people play together.</td><td>The teacher keeping score on the whiteboard.</td></tr>
+<tr><td><strong>HTML</strong></td><td>The files that say what is on the page.</td><td>What is on your science-fair board: the title, the pictures, the labels.</td></tr>
+<tr><td><strong><code>ios</code> folder</strong></td><td>The Xcode project that Capacitor makes. It lives on the Mac.</td><td>The sealed box, ready for the factory.</td></tr>
+<tr><td><strong>JavaScript</strong></td><td>The language that makes the game do things.</td><td>The working model on the table that really moves.</td></tr>
+<tr><td><strong>Key</strong> (SSH key)</td><td>Two matching files that let your PC into the Mac without a password.</td><td>A locker key and the lock it fits.</td></tr>
+<tr><td><strong>Local network</strong></td><td>The devices on one Wi-Fi.</td><td>Everyone inside one school building.</td></tr>
+<tr><td><strong>localhost</strong></td><td>A name that always means &quot;this computer&quot;.</td><td>&quot;My own desk.&quot;</td></tr>
+<tr><td><strong>LTS</strong></td><td>&quot;Long-term support&quot;. The steady version of Node.js.</td><td>The textbook edition the whole class uses.</td></tr>
+<tr><td><strong>Mac</strong></td><td>A computer made by Apple. The only kind that runs Xcode.</td><td>The school&#39;s one kiln.</td></tr>
+<tr><td><strong>Node.js</strong></td><td>The program that runs JavaScript outside a browser. The scripts and the server need it.</td><td>The computer inside the cash register. You never see it, but nothing rings up without it.</td></tr>
+<tr><td><strong><code>node_modules</code></strong></td><td>The folder where packages are downloaded.</td><td>The pantry after shopping.</td></tr>
+<tr><td><strong>npm</strong></td><td>The tool that downloads packages. It comes with Node.js.</td><td>The shopping trip.</td></tr>
+<tr><td><strong>Package</strong></td><td>A free tool made by someone else that the project uses.</td><td>One item on the shopping list.</td></tr>
+<tr><td><strong><code>package.json</code></strong></td><td>The list of packages the project needs.</td><td>The shopping list.</td></tr>
+<tr><td><strong>Passphrase</strong></td><td>A password that protects a key.</td><td>The combination on the box where you keep your key.</td></tr>
+<tr><td><strong>Port</strong></td><td>A numbered door on a computer. The game server uses 3000.</td><td>The room number inside the building.</td></tr>
+<tr><td><strong>Remote</strong></td><td>Far away, reached over a network.</td><td>The other campus across town.</td></tr>
+<tr><td><strong>Remote Login</strong></td><td>The Mac setting that allows SSH.</td><td>Unlocking the side door for a trusted visitor.</td></tr>
+<tr><td><strong>Room code</strong></td><td>The word everyone types to land in the same game.</td><td>The name of your team.</td></tr>
+<tr><td><strong>Run</strong></td><td>To start the app.</td><td>Flipping the switch on your science-fair model.</td></tr>
+<tr><td><strong>scp</strong></td><td>A command that copies a file to another computer over SSH.</td><td>Handing a folder to the trusted hall messenger.</td></tr>
+<tr><td><strong>Script</strong></td><td>A file of commands that run one after another.</td><td>A recipe card the computer follows by itself.</td></tr>
+<tr><td><strong>Signing</strong></td><td>Marking the app with who made it, so an iPhone will run it.</td><td>A grown-up signing the permission slip.</td></tr>
+<tr><td><strong>Simulator</strong></td><td>A pretend iPhone that runs on the Mac.</td><td>A fire drill, or a practice test.</td></tr>
+<tr><td><strong>SSH</strong></td><td>A safe way to type commands on another computer.</td><td>A sealed note carried by a teacher you trust.</td></tr>
+<tr><td><strong>Sync</strong></td><td>Copying your newest game files into the app.</td><td>Packing your backpack before school.</td></tr>
+<tr><td><strong>tar</strong></td><td>Many files packed into one, like a zip.</td><td>A moving box.</td></tr>
+<tr><td><strong>Team</strong></td><td>In Xcode, the account that signs the app.</td><td>Who signs the permission slip.</td></tr>
+<tr><td><strong>Terminal</strong></td><td>The Mac&#39;s command window.</td><td>The deli counter.</td></tr>
+<tr><td><strong>TestFlight</strong></td><td>Apple&#39;s way to send a test version of an app to invited people.</td><td>The free-sample table.</td></tr>
+<tr><td><strong>Wi-Fi address</strong></td><td>Your computer&#39;s address on the Wi-Fi. Other devices use it to reach the game server.</td><td>Your classroom number, for visitors.</td></tr>
+<tr><td><strong>Xcode</strong></td><td>Apple&#39;s free program that builds apps. Mac only.</td><td>The machine that seals and stamps the box.</td></tr>
+<tr><td><strong>Xcode project</strong></td><td>The set of files Xcode needs to build the app.</td><td>The parts and instructions the factory works from.</td></tr>
+<tr><td><strong>Zip</strong></td><td>Many files squeezed into one file.</td><td>A packed suitcase.</td></tr>
+</tbody></table></div>
+<p class="next"><strong>Next</strong> <a href="#g11">Scripts and files</a></p>
+</section>
+
+<section class="guide" id="g11">
+<h1>11. Scripts and files</h1>
+<p>A reference page. Come here when you want to know exactly what a shortcut does, or what a file is for.</p>
+<h2 id="g11-one-helper-many-shortcuts">One helper, many shortcuts</h2>
+<p>All the real work is done by one program, <code>tools/app.mjs</code>. You can always run it directly:</p>
+<pre><code>node tools/app.mjs &lt;command&gt;
+</code></pre>
+<p>The files in <code>scripts/windows</code> and <code>scripts/mac</code> are shortcuts. Each one runs a single command of the helper. <code>npm run …</code> is a third way to say the same thing. Use whichever you like.</p>
+<blockquote class="example store"><p><span class="tag">Store example</span>One kitchen, three ways to order: at the counter, by phone, or with the app. The same cook makes the same sandwich.</p>
+</blockquote>
+<p>To see the list of commands at any time:</p>
+<pre><code>node tools/app.mjs help
+</code></pre>
+<h2 id="g11-commands-for-any-computer">Commands for any computer</h2>
+<div class="table"><table><thead><tr><th>Command</th><th>Windows shortcut</th><th>Mac shortcut</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>check</code></td><td><code>1-check.cmd</code></td><td><code>1-check.sh</code></td><td>Looks at the computer and reports <strong>OK</strong>, <strong>NOTE</strong> and <strong>FIX</strong> lines. Changes nothing.</td></tr>
+<tr><td><code>play</code></td><td><code>2-play-in-browser.cmd</code></td><td><code>play-in-browser.sh</code></td><td>Runs <code>npm install</code> if needed, starts <code>server.js</code>, and (in the shortcuts) opens the browser.</td></tr>
+<tr><td><code>id &lt;new ID&gt;</code></td><td><code>set-app-id.cmd</code></td><td><code>set-app-id.sh</code></td><td>Writes the app ID into <code>capacitor.config.json</code>, and into the Xcode project if there is one.</td></tr>
+</tbody></table></div>
+<h2 id="g11-commands-for-a-mac">Commands for a Mac</h2>
+<div class="table"><table><thead><tr><th>Command</th><th>Mac shortcut</th><th>The same steps by hand</th></tr></thead><tbody>
+<tr><td><code>setup</code></td><td><code>2-setup.sh</code></td><td><code>npm install</code>, then <code>npx cap add ios</code> (only if there is no <code>ios</code> folder), then <code>prepare</code>, then <code>npx cap sync ios</code></td></tr>
+<tr><td><code>prepare</code></td><td>(part of the others)</td><td>Puts the icon, the opening picture, the name and three settings into the <code>ios</code> folder. See the end of <a href="#g04">Guide 4</a>.</td></tr>
+<tr><td><code>sync</code></td><td><code>sync.sh</code></td><td><code>prepare</code>, then <code>npx cap sync ios</code></td></tr>
+<tr><td><code>open</code></td><td><code>4-open-in-xcode.sh</code></td><td><code>sync</code>, then opens <code>ios/App/App.xcodeproj</code> in Xcode</td></tr>
+<tr><td><code>sims</code></td><td><code>list-simulators.sh</code></td><td><code>xcrun simctl list devices available</code>, shown as a short list</td></tr>
+<tr><td><code>sim</code></td><td><code>3-run-in-simulator.sh</code></td><td><code>sync</code>, then <code>xcrun xcodebuild …</code>, then <code>xcrun simctl boot</code>, <code>install</code>, <code>launch</code> and a screenshot. The full commands are in <a href="#g04">Guide 4</a>, &quot;For the curious&quot;.</td></tr>
+</tbody></table></div>
+<p><code>sim</code> picks the pretend iPhone for you: one that is already running, or else the plain model on the newest iOS. To choose, add <code>--device &quot;iPhone 17 Pro&quot;</code>.</p>
+<h2 id="g11-commands-that-reach-a-mac-from-another-computer">Commands that reach a Mac from another computer</h2>
+<div class="table"><table><thead><tr><th>Command</th><th>Windows shortcut</th><th>The same steps by hand</th></tr></thead><tbody>
+<tr><td><code>mac:connect</code></td><td><code>3-connect-to-mac.cmd</code></td><td>Saves the address in <code>remote-mac.json</code>, then runs one <code>ssh</code> command that asks the Mac for its macOS, Node.js and Xcode versions</td></tr>
+<tr><td><code>mac:key</code></td><td><code>4-use-a-key.cmd</code></td><td><code>ssh-keygen -t ed25519</code> (only if you have no key), then adds the public half to <code>~/.ssh/authorized_keys</code> on the Mac</td></tr>
+<tr><td><code>mac:send</code></td><td><code>send-to-mac.cmd</code></td><td>Packs the project and unpacks it on the Mac through <code>ssh</code>. Deletes on the Mac only the files you deleted on your side since the last send.</td></tr>
+<tr><td><code>mac:check</code></td><td><code>check-mac.cmd</code></td><td><code>mac:send</code>, then <code>sh scripts/mac/1-check.sh</code> on the Mac</td></tr>
+<tr><td><code>mac:build</code></td><td><code>5-build-on-mac.cmd</code></td><td><code>mac:send</code>, then <code>sh scripts/mac/3-run-in-simulator.sh</code> on the Mac, then <code>scp</code> brings back <code>simulator.png</code> and <code>xcodebuild.log</code></td></tr>
+<tr><td><code>mac:shell</code></td><td><code>open-mac-command-line.cmd</code></td><td><code>ssh</code> to the Mac, then <code>cd</code> into the project folder</td></tr>
+</tbody></table></div>
+<p>These work from a Mac or a Linux computer too. There are no shortcut files for that, so type <code>node tools/app.mjs mac:build</code> and so on.</p>
+<h3 id="g11-what-is-sent-and-what-is-not">What is sent, and what is not</h3>
+<div class="table"><table><thead><tr><th>Sent to the Mac</th><th>Never sent</th></tr></thead><tbody>
+<tr><td><code>public</code>, <code>tools</code>, <code>scripts</code>, <code>docs</code>, <code>ios-resources</code></td><td><code>node_modules</code> (the Mac downloads its own)</td></tr>
+<tr><td><code>package.json</code>, <code>package-lock.json</code></td><td><code>ios</code> (the Mac makes and keeps it)</td></tr>
+<tr><td><code>capacitor.config.json</code>, <code>server.js</code>, <code>README.md</code></td><td><code>build</code> (each computer has its own)</td></tr>
+<tr><td></td><td><code>dist-hosted</code>, <code>data</code>, <code>remote-mac.json</code>, zip files, the <code>.git</code> folder</td></tr>
+</tbody></table></div>
+<p>The <code>ios</code> folder is never sent, so nothing you choose in Xcode on the Mac, such as your signing team, gets overwritten.</p>
+<h2 id="g11-files-you-may-edit">Files you may edit</h2>
+<div class="table"><table><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>capacitor.config.json</code></td><td><code>appId</code>: the app&#39;s ID. <code>appName</code>: the name under the icon. <code>webDir</code>: the folder that goes into the app (<code>public</code>). <code>backgroundColor</code>: the color shown before the game draws.</td></tr>
+<tr><td><code>public/</code></td><td>The game. See <a href="#g03">Guide 3</a> and <code>README.md</code>.</td></tr>
+<tr><td><code>ios-resources/icon-1024.png</code></td><td>The app icon.</td></tr>
+<tr><td><code>ios-resources/splash-2732.png</code></td><td>The picture shown while the app opens.</td></tr>
+<tr><td><code>remote-mac.json</code></td><td>Where your Mac is. Made by <code>mac:connect</code>. <code>remote-mac.example.json</code> shows what it looks like. It holds an address and a user name, never a password.</td></tr>
+</tbody></table></div>
+<h2 id="g11-folders-the-tools-make">Folders the tools make</h2>
+<div class="table"><table><thead><tr><th>Folder</th><th>Made by</th><th>Safe to delete?</th></tr></thead><tbody>
+<tr><td><code>node_modules/</code></td><td><code>npm install</code></td><td>Yes. Run <code>npm install</code> again to get it back.</td></tr>
+<tr><td><code>ios/</code></td><td><code>setup</code>, on the Mac</td><td>Yes, but you will have to choose your signing team in Xcode again.</td></tr>
+<tr><td><code>build/</code></td><td><code>sim</code> and the <code>mac:</code> commands</td><td>Yes. It holds build results, <code>xcodebuild.log</code>, <code>simulator.png</code>, and the list of files last sent.</td></tr>
+<tr><td><code>dist-hosted/</code></td><td><code>npm run hosted</code></td><td>Yes. It is a copy of the game for publishing on a web page that loads its fonts and Three.js from the internet. The app does not use it.</td></tr>
+</tbody></table></div>
+<h2 id="g11-other-tools-in-the-tools-folder">Other tools in the <code>tools</code> folder</h2>
+<div class="table"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>tools/test-rules.mjs</code></td><td>Checks the questions and the scoring. Part of <code>npm test</code>.</td></tr>
+<tr><td><code>tools/test-app-tools.mjs</code></td><td>Checks the helper, the shortcuts, the pictures, and that these guides only mention files that exist. Part of <code>npm test</code>.</td></tr>
+<tr><td><code>tools/build-guide.mjs</code></td><td>Puts all the guides into one page, <code>docs/guide.html</code>. Run <code>npm run guide</code> after you edit a guide.</td></tr>
+<tr><td><code>tools/copy-vendor.mjs</code></td><td>Copies Three.js, the Socket.io client and the fonts from <code>node_modules</code> into <code>public</code>. Only needed after you change their versions.</td></tr>
+<tr><td><code>tools/make-icons.mjs</code></td><td>Turns the drawings <code>icon.svg</code> and <code>splash.svg</code> into the PNG files.</td></tr>
+<tr><td><code>tools/build-verses.mjs</code></td><td>Copies Bible verse text into the game. See <code>README.md</code>.</td></tr>
+<tr><td><code>tools/make-hosted.mjs</code></td><td>Makes <code>dist-hosted</code>.</td></tr>
+</tbody></table></div>
+<h2 id="g11-settings-you-can-pass">Settings you can pass</h2>
+<div class="table"><table><thead><tr><th>Setting</th><th>Example</th><th>What it changes</th></tr></thead><tbody>
+<tr><td><code>--device</code></td><td><code>node tools/app.mjs sim --device &quot;iPhone 17 Pro&quot;</code></td><td>Which pretend iPhone to use. Also works with <code>mac:build</code>.</td></tr>
+<tr><td><code>--port</code></td><td><code>node tools/app.mjs play --port 4000</code></td><td>The door number of the game server.</td></tr>
+<tr><td><code>PORT</code></td><td><code>PORT=4000 npm start</code> on a Mac. On Windows: <code>set PORT=4000</code>, then <code>npm start</code>.</td><td>The same, when you start the server by hand.</td></tr>
+<tr><td><code>CORS_ORIGIN</code></td><td><code>CORS_ORIGIN=capacitor://localhost</code></td><td>Limits which copies of the game may use your server. Leave it alone unless the server is on the internet.</td></tr>
+<tr><td><code>TRUST_PATH_NO_PAUSE</code></td><td><code>set TRUST_PATH_NO_PAUSE=1</code></td><td>Stops the Windows shortcuts from waiting for a key press at the end.</td></tr>
+</tbody></table></div>
+<h2 id="g11-what-the-helper-will-never-do">What the helper will never do</h2>
+<ul>
+<li>It never asks for, sees or stores a password. Passwords are typed into <code>ssh</code>&#39;s own question.</li>
+<li>It never runs a command with <code>sudo</code>. When a fix needs one, it shows you the command and you decide.</li>
+<li>The helper itself only writes inside the project folder. The tools it starts, npm and Xcode, keep their own downloads in their usual places.</li>
+<li>On the remote Mac, it only touches the project folder you named, plus one line in <code>~/.ssh/authorized_keys</code> if you say yes to <code>mac:key</code>.</li>
+<li>It never sends the project into a folder on the Mac that already holds something else.</li>
+</ul>
+<p class="next"><strong>Next</strong> <a href="#g12">What was tested</a></p>
+</section>
+
+<section class="guide" id="g12">
+<h1>12. What was tested</h1>
+<p>Good instructions say what has been tried and what has not. This page is that list, so you know which parts to trust most and where to look first if something does not work.</p>
+<p>The short version: <strong>everything up to Xcode was tested. Xcode itself, and a real iPhone, were not.</strong> This project was prepared on a computer that is not a Mac. No Windows PC was at hand either, so the Windows shortcut files were checked by reading them, not by running them.</p>
+<blockquote class="example school"><p><span class="tag">School example</span>A student who built a model rocket and tested the parachute, the fins and the launch pad, but has not been allowed to light the engine yet. Everything that could be checked on the ground was checked. The first real launch is yours.</p>
+</blockquote>
+<h2 id="g12-tested-and-passed">Tested, and passed</h2>
+<p><strong>The game, in a browser.</strong> A desktop browser was driven by a test program at the size of a phone, with touch turned on.</p>
+<ul>
+<li>All nine scenes played start to finish, including wrong answers, falling, and the end summary.</li>
+<li>The on-screen stick, the jump and shoot buttons, and tapping an orb.</li>
+<li>Playing together: rooms, both ways to play, six players, a seventh turned away, a dropped player coming back, chat.</li>
+<li>Saving, continuing, and starting over.</li>
+<li>The game loads with <strong>no internet</strong>: its fonts, Three.js and the Socket.io client all come from the project folder.</li>
+</ul>
+<p><strong>The screens only the app shows.</strong> The game was opened the way the app opens it.</p>
+<ul>
+<li>The <strong>Game server address</strong> box appears, tidies what you type, and remembers it.</li>
+<li>Two players joined one room through a typed address on a different web origin, which is the app&#39;s situation.</li>
+<li>Wrong addresses give clear messages.</li>
+<li><strong>Safe areas:</strong> with the numbers a real iPhone reports for its notch and home bar, in both directions, every button stayed clear of them and nothing overlapped.</li>
+</ul>
+<p><strong>The helper tool, on stand-ins.</strong> Xcode&#39;s command-line tools were replaced by small stand-in programs that record what they are asked to do. Capacitor itself was the real thing.</p>
+<ul>
+<li><code>check</code>, <code>setup</code>, <code>sync</code>, <code>sim</code>, <code>sims</code>, <code>open</code> and <code>id</code> ran, and asked the stand-ins for the right things in the right order, for both the Xcode 26 layout and the Xcode 27 layout.</li>
+<li>Capacitor really created the Xcode project, and the helper&#39;s changes to it (icon, opening picture, name, three settings) were read back and checked.</li>
+<li>Every &quot;something is missing&quot; path: no Xcode, only the Command Line Tools, license not accepted, Xcode too old, no pretend iPhones, a failed build, an unknown device name.</li>
+</ul>
+<p><strong>Reaching a remote Mac, on stand-ins.</strong> <code>ssh</code> and <code>scp</code> were replaced by stand-ins that treat a folder on the same computer as &quot;the Mac&quot;.</p>
+<ul>
+<li><code>mac:connect</code>, <code>mac:key</code>, <code>mac:send</code>, <code>mac:check</code>, <code>mac:build</code> and <code>mac:shell</code> ran from start to finish.</li>
+<li>The files arrived byte for byte the same. A file deleted on one side was deleted on the other, and nothing else was.</li>
+<li>The bundle the project travels in was unpacked correctly by three different tar readers.</li>
+<li>The Mac scripts found Node.js when it was in each of the usual places, and said so clearly when it was nowhere.</li>
+</ul>
+<p><strong>The automatic checks</strong> (<code>npm test</code>) pass. They cover the questions and scoring, the address rules, the shortcut files, the pictures, and that these guides only mention files and commands that exist.</p>
+<h2 id="g12-not-tested">Not tested</h2>
+<p><strong>Xcode and the iPhone.</strong></p>
+<ul>
+<li>Xcode building the project. The build command is the same one Capacitor&#39;s own tool uses, but it has not been run here.</li>
+<li>The app running on a pretend iPhone or a real one.</li>
+<li>How the game behaves inside the iPhone&#39;s built-in web view: drawing, touch, sound, the keyboard, turning the phone.</li>
+<li>The iPhone&#39;s local-network question, and the app reaching a game server on Wi-Fi. This is the least certain part. If the app cannot connect, Safari on the same phone can.</li>
+<li>Signing, Developer Mode, trusting the developer, and TestFlight. Those steps were written from Apple&#39;s instructions as they stood in December 2026, not from doing them. Apple moves buttons around between versions, so a name may differ slightly from what you see.</li>
+</ul>
+<p><strong>Windows.</strong></p>
+<ul>
+<li>The <code>.cmd</code> shortcut files were not run. They are short, and an automatic check confirms each one calls a real command.</li>
+<li>The by-hand Windows commands in Guide 5 (<code>tar</code>, <code>scp</code>, <code>ssh</code>, the key command) are standard ones, but were not run on Windows here.</li>
+</ul>
+<p><strong>Real networks.</strong></p>
+<ul>
+<li>Real <code>ssh</code> and <code>scp</code>, real passwords, and a real remote or rented Mac.</li>
+<li>Building over SSH on a Mac where nobody is logged in at the screen.</li>
+<li>Seeing the Mac&#39;s screen from Windows.</li>
+</ul>
+<h2 id="g12-if-you-find-a-mistake">If you find a mistake</h2>
+<p>You probably will find one or two. That is normal for a first real run. Note the guide, the step, and the exact message, then look in <a href="#g09">Guide 9</a>. The helper is written so that a problem stops with a message, not with a half-finished change, and every step is safe to run again.</p>
+<p><strong>Back to:</strong> <a href="#g00">Start here</a></p>
+</section>
+<footer>These guides are also in this folder as separate .md files. This page was put together from them by <code>tools/build-guide.mjs</code>.</footer>
+</main>
+<script>
+const links = [...document.querySelectorAll(".side ol a, .bar ol a")];
+const menu = document.querySelector(".bar details");
+links.forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+if ("IntersectionObserver" in window) {
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("here", a.getAttribute("href") === "#" + e.target.id));
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".guide").forEach((s) => seen.observe(s));
+}
+// A link that points into the page (guide.html#g05) lands in the right place once the fonts have settled.
+const settle = () => { if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" }); };
+if (document.fonts?.ready) document.fonts.ready.then(settle);
+addEventListener("load", settle);
+</script>
+</body>
+</html>

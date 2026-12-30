@@ -1,0 +1,16 @@
+# Fetched by "npm install". Never edit, never send.
+node_modules/
+
+# Made by the build scripts.
+build/
+dist-hosted/
+
+# Bible text files downloaded for "npm run verses".
+data/
+
+# Where YOUR Mac is. Each person has their own.
+remote-mac.json
+
+# Computer clutter.
+.DS_Store
+Thumbs.db

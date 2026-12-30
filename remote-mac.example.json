@@ -1,0 +1,6 @@
+{
+  "host": "192.168.1.50",
+  "user": "sam",
+  "folder": "trust-path",
+  "port": 22
+}

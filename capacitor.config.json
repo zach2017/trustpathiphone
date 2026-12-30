@@ -1,0 +1,10 @@
+{
+  "appId": "com.example.trustpath",
+  "appName": "Trust Path",
+  "webDir": "public",
+  "backgroundColor": "#0b1024",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false
+  }
+}

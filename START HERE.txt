@@ -1,0 +1,10 @@
+THE TRUST PATH
+
+To read the guides, open this file in your web browser (double-click it):
+
+    docs\guide.html
+
+It explains, step by step and in plain words, how to play the game in a browser
+and how to turn it into an iPhone app, from a Mac or from a Windows PC.
+
+If you already know your way around: README.md has the short version.
